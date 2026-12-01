@@ -1,0 +1,1929 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Éter — Administração</title>
+
+  <style>
+    :root {
+      --primary: #81AEB6;
+      --primary-dark: #638F98;
+      --primary-soft: #EAF4F4;
+      --blue: #88D1FD;
+      --ice: #E0FCFB;
+      --red: #BB4342;
+      --dark: #474747;
+      --text: #59666A;
+      --muted: #89979B;
+      --bg: #F3F7F7;
+      --white: #FFFFFF;
+      --border: #E3EBEC;
+
+      --slate-400: #89979B;
+      --slate-500: #718186;
+      --slate-600: #59666A;
+      --slate-700: #474747;
+      --slate-800: #3D4A4D;
+      --slate-200: #E3EBEC;
+      --slate-100: #F3F7F7;
+
+      --shadow-sm: 0 3px 12px rgba(52,79,83,.05);
+      --shadow-md: 0 8px 28px rgba(52,79,83,.07);
+      --shadow-lg: 0 14px 35px rgba(52,79,83,.14);
+
+      --radius: 18px;
+      --font: "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: var(--font);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* =========================
+       BARRA SUPERIOR
+    ========================= */
+
+    .navbar {
+      min-height: 78px;
+      padding: 14px clamp(18px, 4vw, 58px);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 14px rgba(52,79,83,.035);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--dark);
+      min-width: 0;
+    }
+
+    .nav-brand .logo-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+    }
+
+    .nav-brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+    }
+
+    .nav-brand span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .btn-nav:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #F8FBFB;
+      transform: translateY(-1px);
+    }
+
+    .btn-nav-danger {
+      background: #FBEEEE;
+      color: var(--red);
+      border-color: #F0D0D0;
+    }
+
+    .btn-nav-danger:hover {
+      background: #F7E2E2;
+      color: #9F3534;
+      border-color: #E7B8B8;
+    }
+
+    /* =========================
+       CONTEÚDO PRINCIPAL
+    ========================= */
+
+    .container {
+      width: min(1320px, 94%);
+      margin: 0 auto;
+      padding: 34px 0 60px;
+    }
+
+    .container::before {
+      content: "GERENCIAMENTO DO SISTEMA";
+      display: block;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px;
+    }
+
+    /* =========================
+       ACESSO RÁPIDO
+    ========================= */
+
+    .quick-access-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 23px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-access-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+    }
+
+    .sector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .sector-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #D5E6E8;
+      transition: .2s;
+    }
+
+    .sector-chip:hover {
+      background: var(--ice);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .chip-atendimento,
+    .chip-medico,
+    .chip-medicacoes,
+    .chip-tv,
+    .chip-triagem {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #D5E6E8;
+    }
+
+    /* =========================
+       CARDS E PAINÉIS
+    ========================= */
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, .82fr) minmax(0, 1.45fr);
+      gap: 23px;
+      align-items: start;
+    }
+
+    .card {
+      min-width: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      min-height: 82px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+    }
+
+    .card-header h2 {
+      color: var(--dark);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-body {
+      padding: 23px;
+      min-width: 0;
+    }
+
+    /* =========================
+       FORMULÁRIOS
+    ========================= */
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .form-group label small {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .form-control,
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #FAFCFC;
+      color: var(--dark);
+      font-size: 13px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .form-control:focus,
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(129,174,182,.15);
+    }
+
+    .form-control::placeholder,
+    .search-input::placeholder {
+      color: #AAB5B8;
+    }
+
+    .input-password-wrapper {
+      position: relative;
+    }
+
+    .input-password-wrapper .form-control {
+      padding-right: 46px;
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      padding: 5px;
+    }
+
+    .btn-toggle-pass:hover {
+      color: var(--primary-dark);
+    }
+
+    .sector-preview-box {
+      margin-top: 9px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--text);
+      font-size: 11px;
+      line-height: 1.55;
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 46px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(99,143,152,.18);
+      transition: .2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* =========================
+       LISTA DE USUÁRIOS
+    ========================= */
+
+    .list-toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+    }
+
+    .count-badge {
+      padding: 7px 11px;
+      border-radius: 20px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 690px;
+    }
+
+    .users-table th {
+      padding: 12px 13px;
+      background: #F7FAFA;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .users-table td {
+      padding: 13px;
+      border-bottom: 1px solid #EDF2F2;
+      color: var(--text);
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    .users-table tr:hover td {
+      background: #FAFCFC;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .user-avatar.admin-avatar {
+      background: #F8EEEE;
+      color: var(--red);
+    }
+
+    .user-name {
+      color: var(--dark);
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .user-handle {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-family: monospace;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: var(--ice);
+      color: var(--primary-dark);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-atendimento,
+    .badge-triagem,
+    .badge-medico,
+    .badge-medicacoes,
+    .badge-tv,
+    .badge-admin {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #F7FAFA;
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-soft);
+      border-color: #C7DDDF;
+      color: var(--primary-dark);
+    }
+
+    .btn-action-delete {
+      background: #FBEEEE;
+      border-color: #F0D0D0;
+      color: var(--red);
+    }
+
+    .btn-action-delete:hover {
+      background: #F7E2E2;
+      border-color: #E7B8B8;
+      color: #963534;
+    }
+
+    .btn-action-delete:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      background: #F3F7F7;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .pass-reveal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #F3F7F7;
+      color: var(--text);
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .pass-masked {
+      letter-spacing: 2px;
+    }
+
+    .empty-state {
+      padding: 38px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty-state-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+       ESTOQUE
+    ========================= */
+
+    .container > section[style*="margin-top"] {
+      margin-top: 24px !important;
+    }
+
+    .container > section[style*="margin-top"] .card-header {
+      flex-wrap: wrap;
+    }
+
+    .container > section[style*="margin-top"] .card-body > div {
+      grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr) !important;
+      gap: 24px !important;
+    }
+
+    .container > section[style*="margin-top"] h3 {
+      color: var(--dark) !important;
+    }
+
+    .container > section[style*="margin-top"] .form-group {
+      margin-bottom: 15px;
+    }
+
+    .container > section[style*="margin-top"] .users-table {
+      min-width: 600px;
+    }
+
+    /* =========================
+       NOTIFICAÇÕES
+    ========================= */
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 14px 18px;
+      border-radius: 12px;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-success {
+      background: var(--primary-dark);
+    }
+
+    .toast-error {
+      background: var(--red);
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 1000px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container > section[style*="margin-top"] .card-body > div {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 18px;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .btn-nav {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+
+      .container {
+        width: 92%;
+        padding-top: 25px;
+      }
+
+      .card-header,
+      .card-body {
+        padding: 17px;
+      }
+
+      .list-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .list-toolbar .btn-action {
+        min-height: 40px;
+      }
+
+      .container > section[style*="margin-top"] .card-header {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-brand h1 {
+        font-size: 16px;
+      }
+
+      .nav-brand span {
+        font-size: 10px;
+      }
+
+      .sector-chip {
+        flex: 1 1 100%;
+      }
+
+      .actions-cell {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="navbar">
+
+    <a href="admin.html" class="nav-brand">
+      <div class="logo-icon">🛡️</div>
+
+      <div>
+        <h1>Hospital Éter — Painel Administrativo</h1>
+        <span>Gerenciamento de usuários, setores e estoque</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+
+      <a href="index.html" class="btn-nav">
+        🔑 Ir para Login
+      </a>
+
+      <a href="tv.html" target="_blank" class="btn-nav">
+        📺 Abrir TV
+      </a>
+
+      <button onclick="fazerLogout()" class="btn-nav btn-nav-danger">
+        🚪 Sair
+      </button>
+
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ACESSO RÁPIDO AOS SETORES -->
+    <section class="quick-access-panel">
+
+      <div class="quick-access-title">
+        <span>⚡ Acesso rápido aos setores do Hospital Éter</span>
+      </div>
+
+      <div class="sector-chips">
+
+        <a href="atendimento.html" target="_blank" class="sector-chip chip-atendimento">
+          <span>📋</span> Recepção / Atendimento
+        </a>
+
+        <a href="triagem.html" target="_blank" class="sector-chip chip-triagem">
+          <span>🌡️</span> Triagem / Enfermagem
+        </a>
+
+        <a href="medico.html" target="_blank" class="sector-chip chip-medico">
+          <span>🩺</span> Consultório Médico
+        </a>
+
+        <a href="medicacoes.html" target="_blank" class="sector-chip chip-medicacoes">
+          <span>💊</span> Farmácia / Medicações
+        </a>
+
+        <a href="almoxarifado.html" target="_blank" class="sector-chip" style="background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe;">
+          <span>📦</span> Almoxarifado / Estoque
+        </a>
+
+        <a href="tv.html" target="_blank" class="sector-chip chip-tv">
+          <span>📺</span> Painel de Chamada TV
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PAINEL PRINCIPAL -->
+    <div class="dashboard-grid">
+
+      <!-- CADASTRO DE USUÁRIOS -->
+      <section class="card">
+
+        <div class="card-header">
+          <h2>
+            <span>➕</span> Novo Acesso de Usuário
+          </h2>
+        </div>
+
+        <div class="card-body">
+
+          <form id="formUsuario" onsubmit="criarUsuario(event)">
+
+            <div class="form-group">
+              <label for="nome">Nome Completo / Identificação</label>
+
+              <input
+                type="text"
+                id="nome"
+                class="form-control"
+                placeholder="Ex: Dr. Roberto Silva ou Enf. Joana"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="usuario">
+                Usuário / Login <small>(Sem espaços)</small>
+              </label>
+
+              <input
+                type="text"
+                id="usuario"
+                class="form-control"
+                placeholder="Ex: roberto.medico"
+                required
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="senha">Senha de Acesso</label>
+
+              <div class="input-password-wrapper">
+
+                <input
+                  type="password"
+                  id="senha"
+                  class="form-control"
+                  placeholder="Digite uma senha segura"
+                  required
+                  autocomplete="new-password"
+                >
+
+                <button
+                  type="button"
+                  class="btn-toggle-pass"
+                  onclick="toggleSenhaInput()"
+                  title="Mostrar/Ocultar Senha"
+                >
+                  👁️
+                </button>
+
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tipo">Setor / Área de Acesso</label>
+
+              <select
+                id="tipo"
+                class="form-control"
+                required
+                onchange="atualizarInfoSetor()"
+              >
+                <option value="">Selecione o setor...</option>
+                <option value="medicacoes">💊 Farmácia & Medicações (medicacoes.html)</option>
+                <option value="almoxarifado">📦 Almoxarifado / Estoque (almoxarifado.html)</option>
+                <option value="medico">🩺 Consultório Médico (medico.html)</option>
+                <option value="triagem">🌡️ Triagem / Enfermagem (triagem.html)</option>
+                <option value="atendimento">📋 Recepção / Atendimento (atendimento.html)</option>
+                <option value="tv">📺 Painel TV de Chamadas (tv.html)</option>
+                <option value="admin">🛡️ Administrador do Sistema (admin.html)</option>
+              </select>
+
+              <div id="previewSetor" class="sector-preview-box">
+                ℹ️ Escolha o setor para visualizar o destino deste login.
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnSalvar">
+              <span>💾</span> Cadastrar Novo Usuário
+            </button>
+
+          </form>
+
+        </div>
+      </section>
+
+      <!-- LISTA DE USUÁRIOS -->
+      <section class="card">
+
+        <div class="card-header">
+
+          <h2>
+            <span>👥</span> Usuários e Acessos Cadastrados
+          </h2>
+
+          <span class="count-badge" id="totalUsuarios">
+            Carregando...
+          </span>
+
+        </div>
+
+        <div class="card-body">
+
+          <div class="list-toolbar">
+
+            <input
+              type="text"
+              id="buscaUsuario"
+              class="search-input"
+              placeholder="🔍 Filtrar por nome, usuário ou setor..."
+              oninput="filtrarUsuarios()"
+            >
+
+            <button
+              class="btn-action"
+              onclick="carregarUsuarios()"
+              title="Recarregar Lista"
+            >
+              🔄 Atualizar
+            </button>
+
+          </div>
+
+          <div class="table-responsive">
+
+            <table class="users-table">
+
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Setor de Acesso</th>
+                  <th>Senha</th>
+                  <th style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="tabelaUsuarios">
+                <!-- Inserido dinamicamente via JavaScript -->
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div id="estadoVazio" class="empty-state" style="display: none;">
+
+            <div class="empty-state-icon">🔍</div>
+
+            <p>
+              Nenhum usuário encontrado com os filtros atuais.
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =========================================
+       GESTÃO DO ESTOQUE DE MEDICAMENTOS
+  ========================================== -->
+
+  <section style="margin-top: 32px;">
+
+    <div class="card">
+
+      <div class="card-header">
+
+        <h2>
+          <span>💊</span> Gestão do Estoque de Medicamentos
+        </h2>
+
+        <span style="font-size:12px; color:var(--slate-400)">
+          Gerenciamento administrativo do estoque de medicamentos
+        </span>
+
+      </div>
+
+      <div class="card-body">
+
+        <div style="display:grid; grid-template-columns: 380px 1fr; gap:24px; align-items:start;">
+
+          <!-- FORMULÁRIO DE ENTRADA -->
+          <div>
+
+            <h3 style="font-size:14px; font-weight:700; color:var(--dark); margin-bottom:16px;">
+              ➕ Dar Entrada / Cadastrar Medicamento
+            </h3>
+
+            <div class="form-group">
+              <label for="emNome">Nome do Medicamento</label>
+
+              <input
+                type="text"
+                id="emNome"
+                class="form-control"
+                placeholder="Ex: Paracetamol 750mg"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="emQtd">Quantidade a Adicionar</label>
+
+              <input
+                type="number"
+                id="emQtd"
+                class="form-control"
+                value="10"
+                min="1"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="emUnidade">Unidade</label>
+
+              <select id="emUnidade" class="form-control">
+                <option value="comprimidos">Comprimidos</option>
+                <option value="cápsulas">Cápsulas</option>
+                <option value="frascos">Frascos</option>
+                <option value="ampolas">Ampolas</option>
+                <option value="sachês">Sachês</option>
+                <option value="unidades">Unidades</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="emCategoria">Categoria</label>
+
+              <select id="emCategoria" class="form-control">
+                <option value="Analgésico/Antipirético">Analgésico / Antipirético</option>
+                <option value="Antibiótico">Antibiótico</option>
+                <option value="Anti-inflamatório">Anti-inflamatório</option>
+                <option value="Antialérgico">Antialérgico</option>
+                <option value="Protetor Gástrico">Protetor Gástrico</option>
+                <option value="Antiespasmódico">Antiespasmódico</option>
+                <option value="Antiemético">Antiemético</option>
+                <option value="Solução">Solução</option>
+                <option value="Geral">Geral</option>
+              </select>
+            </div>
+
+            <button class="btn-submit" onclick="darEntradaEstoque()">
+              <span>📦</span> Dar Entrada no Estoque
+            </button>
+
+          </div>
+
+          <!-- TABELA DO ESTOQUE -->
+          <div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+
+              <h3 style="font-size:14px; font-weight:700; color:var(--dark); margin:0;">
+                📋 Estoque Atual
+              </h3>
+
+              <button class="btn-action" onclick="carregarEstoqueAdmin()">
+                🔄 Atualizar
+              </button>
+
+            </div>
+
+            <div style="overflow-x:auto">
+
+              <table class="users-table">
+
+                <thead>
+                  <tr>
+                    <th>Medicamento</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                    <th>Unidade</th>
+                    <th style="text-align:right">Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabelaEstoqueAdmin">
+                  <tr>
+                    <td colspan="5" style="text-align:center; padding:20px; color:var(--slate-400)">
+                      ⏳ Carregando...
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFICAÇÕES -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================
+    // CONFIGURAÇÕES DOS SETORES
+    // =========================================
+
+    const SETORES = {
+
+      atendimento: {
+        nome: "Recepção / Atendimento",
+        arquivo: "atendimento.html",
+        badgeClass: "badge-atendimento",
+        icone: "📋",
+        desc: "Cadastro de novos pacientes e envio para triagem."
+      },
+
+      triagem: {
+        nome: "Triagem / Enfermagem",
+        arquivo: "triagem.html",
+        badgeClass: "badge-triagem",
+        icone: "🌡️",
+        desc: "Classificação de risco, aferição de sinais vitais e chamada no guichê."
+      },
+
+      medico: {
+        nome: "Consultório Médico",
+        arquivo: "medico.html",
+        badgeClass: "badge-medico",
+        icone: "🩺",
+        desc: "Atendimento clínico, prescrição de medicamentos e chamada no consultório."
+      },
+
+      medicacoes: {
+        nome: "Farmácia / Medicações",
+        arquivo: "medicacoes.html",
+        badgeClass: "badge-medicacoes",
+        icone: "💊",
+        desc: "Visualização e dispensação de medicações prescritas pelos médicos."
+      },
+
+      almoxarifado: {
+        nome: "Almoxarifado / Estoque",
+        arquivo: "almoxarifado.html",
+        badgeClass: "badge-medicacoes",
+        icone: "📦",
+        desc: "Gestão de entrada e reposição do estoque de medicamentos."
+      },
+
+      tv: {
+        nome: "Painel TV",
+        arquivo: "tv.html",
+        badgeClass: "badge-tv",
+        icone: "📺",
+        desc: "Painel de exibição de senhas e chamadas sonoras na recepção."
+      },
+
+      admin: {
+        nome: "Administrador Geral",
+        arquivo: "admin.html",
+        badgeClass: "badge-admin",
+        icone: "🛡️",
+        desc: "Acesso total à gestão de usuários, senhas e configurações."
+      }
+
+    };
+
+    let listaUsuariosGlobal = [];
+    let senhasVisiveis = {};
+
+    // =========================================
+    // NOTIFICAÇÕES
+    // =========================================
+
+    function showToast(mensagem, tipo = "success") {
+
+      const toast = document.getElementById("toast");
+
+      toast.innerText = mensagem;
+      toast.className = `toast toast-${tipo} show`;
+
+      setTimeout(() => {
+        toast.className = "toast";
+      }, 3500);
+
+    }
+
+    // =========================================
+    // MOSTRAR / OCULTAR SENHA DO FORMULÁRIO
+    // =========================================
+
+    function toggleSenhaInput() {
+
+      const input = document.getElementById("senha");
+
+      input.type = input.type === "password" ? "text" : "password";
+
+    }
+
+    // =========================================
+    // ATUALIZAR INFORMAÇÕES DO SETOR
+    // =========================================
+
+    function atualizarInfoSetor() {
+
+      const tipo = document.getElementById("tipo").value;
+      const preview = document.getElementById("previewSetor");
+
+      if (!tipo || !SETORES[tipo]) {
+
+        preview.innerHTML =
+          "ℹ️ Escolha o setor para visualizar o destino deste login.";
+
+        return;
+      }
+
+      const info = SETORES[tipo];
+
+      preview.innerHTML = `
+        <strong>${info.icone} Página de Destino:</strong>
+        ${info.arquivo} —
+        <span style="color:#64748b">${info.desc}</span>
+      `;
+
+    }
+
+    // =========================================
+    // CARREGAR USUÁRIOS DA API
+    // =========================================
+
+    function carregarUsuarios() {
+
+      fetch("/usuarios")
+
+        .then(res => {
+
+          if (!res.ok) {
+            throw new Error("Erro ao buscar usuários do servidor.");
+          }
+
+          return res.json();
+
+        })
+
+        .then(usuarios => {
+
+          listaUsuariosGlobal = usuarios;
+
+          renderizarTabela(usuarios);
+
+        })
+
+        .catch(err => {
+
+          console.error(err);
+
+          showToast(
+            "Não foi possível carregar a lista de usuários.",
+            "error"
+          );
+
+        });
+
+    }
+
+    // =========================================
+    // RENDERIZAR TABELA DE USUÁRIOS
+    // =========================================
+
+    function renderizarTabela(usuarios) {
+
+      const tbody = document.getElementById("tabelaUsuarios");
+      const empty = document.getElementById("estadoVazio");
+      const totalBadge = document.getElementById("totalUsuarios");
+
+      totalBadge.innerText =
+        `${usuarios.length} ${usuarios.length === 1 ? "usuário" : "usuários"}`;
+
+      if (usuarios.length === 0) {
+
+        tbody.innerHTML = "";
+        empty.style.display = "block";
+
+        return;
+      }
+
+      empty.style.display = "none";
+
+      tbody.innerHTML = usuarios.map(u => {
+
+        const infoSetor = SETORES[u.tipo] || {
+
+          nome: u.tipo || "Geral",
+          arquivo: (u.tipo || "index") + ".html",
+          badgeClass: "badge-atendimento",
+          icone: "📁"
+
+        };
+
+        const isAdmin = u.usuario.toLowerCase() === "admin";
+
+        const passVisivel = !!senhasVisiveis[u.usuario];
+
+        const senhaExibida = passVisivel
+          ? u.senha
+          : "••••••";
+
+        const inicial = (u.nome || u.usuario || "U")
+          .charAt(0)
+          .toUpperCase();
+
+        return `
+          <tr>
+
+            <td>
+              <div class="user-profile">
+
+                <div class="user-avatar ${isAdmin ? 'admin-avatar' : ''}">
+                  ${isAdmin ? '👑' : inicial}
+                </div>
+
+                <div>
+                  <div class="user-name">
+                    ${u.nome || u.usuario}
+                  </div>
+
+                  <div class="user-handle">
+                    @${u.usuario}
+                  </div>
+                </div>
+
+              </div>
+            </td>
+
+            <td>
+              <span class="badge ${infoSetor.badgeClass}">
+                <span>${infoSetor.icone}</span>
+                ${infoSetor.nome}
+              </span>
+            </td>
+
+            <td>
+              <div class="pass-reveal">
+
+                <span class="${passVisivel ? '' : 'pass-masked'}">
+                  ${senhaExibida}
+                </span>
+
+                <button
+                  type="button"
+                  style="background:none; border:none; cursor:pointer; font-size:12px;"
+                  onclick="toggleSenhaTabela('${u.usuario}')"
+                  title="Mostrar/Ocultar Senha"
+                >
+                  ${passVisivel ? '🔒' : '👁️'}
+                </button>
+
+              </div>
+            </td>
+
+            <td>
+              <div class="actions-cell" style="justify-content: flex-end;">
+
+                <a
+                  href="${infoSetor.arquivo}"
+                  target="_blank"
+                  class="btn-action"
+                  title="Abrir setor em nova aba"
+                >
+                  ↗️ Abrir Setor
+                </a>
+
+                <button
+                  class="btn-action btn-action-delete"
+                  onclick="excluirUsuario('${u.usuario}')"
+                  ${isAdmin ? 'disabled title="Usuário admin principal não pode ser removido"' : 'title="Excluir este acesso"'}
+                >
+                  🗑️ Excluir
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+        `;
+
+      }).join("");
+
+    }
+
+    // =========================================
+    // MOSTRAR / OCULTAR SENHA NA TABELA
+    // =========================================
+
+    function toggleSenhaTabela(login) {
+
+      senhasVisiveis[login] = !senhasVisiveis[login];
+
+      filtrarUsuarios();
+
+    }
+
+    // =========================================
+    // FILTRAR USUÁRIOS
+    // =========================================
+
+    function filtrarUsuarios() {
+
+      const termo = document
+        .getElementById("buscaUsuario")
+        .value
+        .toLowerCase()
+        .trim();
+
+      if (!termo) {
+
+        renderizarTabela(listaUsuariosGlobal);
+
+        return;
+      }
+
+      const filtrados = listaUsuariosGlobal.filter(u => {
+
+        const nome = (u.nome || "").toLowerCase();
+        const login = (u.usuario || "").toLowerCase();
+        const tipo = (u.tipo || "").toLowerCase();
+
+        const setorNome = (SETORES[u.tipo]?.nome || "")
+          .toLowerCase();
+
+        return (
+          nome.includes(termo) ||
+          login.includes(termo) ||
+          tipo.includes(termo) ||
+          setorNome.includes(termo)
+        );
+
+      });
+
+      renderizarTabela(filtrados);
+
+    }
+
+    // =========================================
+    // CRIAR NOVO USUÁRIO
+    // =========================================
+
+    function criarUsuario(e) {
+
+      e.preventDefault();
+
+      const btn = document.getElementById("btnSalvar");
+
+      const nome = document
+        .getElementById("nome")
+        .value
+        .trim();
+
+      const usuario = document
+        .getElementById("usuario")
+        .value
+        .trim()
+        .toLowerCase();
+
+      const senha = document.getElementById("senha").value;
+
+      const tipo = document.getElementById("tipo").value;
+
+      if (!usuario || !senha || !tipo) {
+
+        showToast(
+          "Preencha usuário, senha e escolha o setor.",
+          "error"
+        );
+
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = "<span>⏳</span> Salvando...";
+
+      fetch("/usuarios", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          nome,
+          usuario,
+          senha,
+          tipo
+        })
+
+      })
+
+      .then(async res => {
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.erro || "Falha ao criar usuário");
+        }
+
+        return data;
+
+      })
+
+      .then(novoUser => {
+
+        showToast(
+          `Usuário @${novoUser.usuario} criado com sucesso!`,
+          "success"
+        );
+
+        document.getElementById("formUsuario").reset();
+
+        atualizarInfoSetor();
+
+        carregarUsuarios();
+
+      })
+
+      .catch(err => {
+
+        showToast(err.message, "error");
+
+      })
+
+      .finally(() => {
+
+        btn.disabled = false;
+
+        btn.innerHTML =
+          "<span>💾</span> Cadastrar Novo Usuário";
+
+      });
+
+    }
+
+    // =========================================
+    // EXCLUIR USUÁRIO
+    // =========================================
+
+    function excluirUsuario(login) {
+
+      if (!confirm(
+        `Tem certeza que deseja remover o acesso do usuário @${login}?`
+      )) {
+        return;
+      }
+
+      fetch(`/usuarios/${encodeURIComponent(login)}`, {
+
+        method: "DELETE"
+
+      })
+
+      .then(async res => {
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.erro || "Erro ao remover usuário");
+        }
+
+        return data;
+
+      })
+
+      .then(() => {
+
+        showToast(
+          `Acesso @${login} removido com sucesso.`,
+          "success"
+        );
+
+        carregarUsuarios();
+
+      })
+
+      .catch(err => {
+
+        showToast(err.message, "error");
+
+      });
+
+    }
+
+    // =========================================
+    // FAZER LOGOUT
+    // =========================================
+
+    function fazerLogout() {
+
+      localStorage.removeItem("hospital_user");
+
+      location.href = "index.html";
+
+    }
+
+    // =========================================
+    // GESTÃO DO ESTOQUE
+    // =========================================
+
+    function carregarEstoqueAdmin() {
+
+      fetch("/estoque")
+
+        .then(r => r.json())
+
+        .then(data => {
+
+          const tbody = document.getElementById("tabelaEstoqueAdmin");
+
+          if (!data || data.length === 0) {
+
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="5" style="text-align:center; padding:20px; color:var(--slate-400)">
+                  📭 Nenhum medicamento cadastrado.
+                </td>
+              </tr>
+            `;
+
+            return;
+          }
+
+          tbody.innerHTML = data.map(m => {
+
+            let cor = "#059669";
+            let icon = "🟢";
+
+            if (m.quantidade === 0) {
+
+              cor = "#94a3b8";
+              icon = "🚫";
+
+            } else if (m.quantidade <= 5) {
+
+              cor = "#dc2626";
+              icon = "🔴";
+
+            } else if (m.quantidade <= 10) {
+
+              cor = "#d97706";
+              icon = "🟡";
+
+            }
+
+            return `
+              <tr>
+
+                <td>
+                  <strong style="color:var(--dark)">
+                    ${m.nome}
+                  </strong>
+                </td>
+
+                <td>
+                  <span style="font-size:12px; color:var(--slate-400)">
+                    ${m.categoria || '—'}
+                  </span>
+                </td>
+
+                <td>
+                  <strong style="color:${cor}">
+                    ${icon} ${m.quantidade}
+                  </strong>
+                </td>
+
+                <td style="font-size:13px; color:var(--slate-500)">
+                  ${m.unidade}
+                </td>
+
+                <td>
+                  <div class="actions-cell" style="justify-content:flex-end">
+
+                    <button
+                      class="btn-action"
+                      onclick="reporEstoque(${m.id}, '${m.nome.replace(/'/g, "\\'")}')"
+                      title="Repor estoque"
+                    >
+                      ➕ Repor
+                    </button>
+
+                    <button
+                      class="btn-action btn-action-delete"
+                      onclick="removerMedicamento(${m.id}, '${m.nome.replace(/'/g, "\\'")}')"
+                      title="Remover medicamento"
+                    >
+                      🗑️ Excluir
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+            `;
+
+          }).join("");
+
+        })
+
+        .catch(() => {
+
+          showToast(
+            "Erro ao carregar estoque.",
+            "error"
+          );
+
+        });
+
+    }
+
+    // =========================================
+    // DAR ENTRADA NO ESTOQUE
+    // =========================================
+
+    function darEntradaEstoque() {
+
+      const nome = document
+        .getElementById("emNome")
+        .value
+        .trim();
+
+      const qtd = parseInt(
+        document.getElementById("emQtd").value
+      );
+
+      const unidade = document.getElementById("emUnidade").value;
+
+      const categoria = document.getElementById("emCategoria").value;
+
+      if (!nome || qtd <= 0) {
+
+        showToast(
+          "Informe o nome e uma quantidade válida.",
+          "error"
+        );
+
+        return;
+      }
+
+      fetch("/estoque", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          nome,
+          quantidade: qtd,
+          unidade,
+          categoria
+        })
+
+      })
+
+      .then(r => r.json())
+
+      .then(data => {
+
+        if (data.erro) {
+
+          showToast(data.erro, "error");
+
+          return;
+        }
+
+        showToast(
+          `✅ ${data.mensagem}`,
+          "success"
+        );
+
+        document.getElementById("emNome").value = "";
+
+        document.getElementById("emQtd").value = "10";
+
+        carregarEstoqueAdmin();
+
+      })
+
+      .catch(() => {
+
+        showToast(
+          "Erro ao dar entrada no estoque.",
+          "error"
+        );
+
+      });
+
+    }
+
+    // =========================================
+    // REPOR ESTOQUE
+    // =========================================
+
+    function reporEstoque(id, nome) {
+
+      const qtd = parseInt(
+        prompt(`Quantas unidades deseja adicionar ao estoque de "${nome}"?`)
+      );
+
+      if (!qtd || qtd <= 0) {
+        return;
+      }
+
+      fetch(`/estoque/${id}`, {
+
+        method: "PATCH",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          quantidade: qtd
+        })
+
+      })
+
+      .then(r => r.json())
+
+      .then(data => {
+
+        showToast(
+          `✅ +${qtd} unidades adicionadas a "${nome}". Novo estoque: ${data.medicamento.quantidade}`,
+          "success"
+        );
+
+        carregarEstoqueAdmin();
+
+      })
+
+      .catch(() => {
+
+        showToast(
+          "Erro ao repor estoque.",
+          "error"
+        );
+
+      });
+
+    }
+
+    // =========================================
+    // REMOVER MEDICAMENTO
+    // =========================================
+
+    function removerMedicamento(id, nome) {
+
+      if (!confirm(
+        `Tem certeza que deseja REMOVER "${nome}" do estoque? Esta ação não pode ser desfeita.`
+      )) {
+        return;
+      }
+
+      fetch(`/estoque/${id}`, {
+        method: "DELETE"
+      })
+
+      .then(r => r.json())
+
+      .then(() => {
+
+        showToast(
+          `🗑️ "${nome}" removido do estoque.`,
+          "success"
+        );
+
+        carregarEstoqueAdmin();
+
+      })
+
+      .catch(() => {
+
+        showToast(
+          "Erro ao remover medicamento.",
+          "error"
+        );
+
+      });
+
+    }
+
+    // =========================================
+    // INICIALIZAÇÃO DA PÁGINA
+    // =========================================
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      carregarUsuarios();
+
+      carregarEstoqueAdmin();
+
+    });
+
+  </script>
+
+</body>
+</html>
