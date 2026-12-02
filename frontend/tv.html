@@ -5,440 +5,585 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hospital Éter | Painel de Chamadas</title>
+  <title>Hospital Sanare | Painel de Chamadas</title>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --red: #A8202A;
+      --red-dark: #681923;
+      --red-light: #F8E9EA;
+      --graphite: #202328;
+      --graphite-soft: #30343B;
+      --background: #F2F2F3;
+      --white: #FFFFFF;
+      --text: #292D33;
+      --muted: #858990;
+      --border: #E5E5E7;
+      --green: #2E9B69;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    }
-
-    :root {
-      --primary: #81AEB6;
-      --primary-dark: #638F98;
-      --secondary: #88D1FD;
-      --soft: #E0FCFB;
-      --dark: #35474A;
-      --background: #F3F7F7;
-      --white: #FFFFFF;
-      --border: #E3EAEA;
-      --muted: #829092;
+      font-family: "DM Sans", Arial, sans-serif;
     }
 
     body {
       min-height: 100vh;
       background: var(--background);
-      color: var(--dark);
+      color: var(--text);
       overflow: hidden;
     }
 
-    /* ESTRUTURA */
+    /* ESTRUTURA PRINCIPAL */
 
     .tv-container {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr 350px;
-      gap: 25px;
-      padding: 30px;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      background: var(--background);
     }
 
-    .left-panel,
-    .right-panel {
+    .main-panel {
       min-width: 0;
-    }
-
-    .left-panel {
       display: flex;
       flex-direction: column;
-      gap: 25px;
+      padding: 35px 42px;
+      gap: 28px;
     }
 
-    .right-panel {
+    /* CABEÇALHO */
+
+    .topbar {
       display: flex;
-      flex-direction: column;
-      gap: 25px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* IDENTIDADE */
-
-    .logo-box {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 17px;
-      padding: 25px;
-      background: white;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: 0 5px 20px rgba(44, 76, 80, 0.04);
+      gap: 16px;
     }
 
-    .logo-icon {
-      width: 65px;
-      height: 65px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--soft);
-      color: var(--primary-dark);
-      border-radius: 18px;
-      font-size: 30px;
-      flex-shrink: 0;
-    }
-
-    .logo-text {
-      color: var(--dark);
+    .brand-symbol {
+      width: 55px;
+      height: 55px;
+      background: var(--red);
+      color: white;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
       font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.8px;
+      box-shadow: 0 7px 18px rgba(168, 32, 42, 0.2);
     }
 
-    .logo-subtitle {
+    .brand-name {
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--graphite);
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border: 1px solid #DDEBE3;
+      background: #F0F8F3;
+      border-radius: 30px;
+      color: #287B53;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(46, 155, 105, 0.12);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(46, 155, 105, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(46, 155, 105, 0.04);
+      }
+    }
+
+    /* TÍTULO DA ÁREA */
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(23px, 2.5vw, 34px);
+      color: var(--graphite);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .section-description {
       color: var(--muted);
       font-size: 13px;
       margin-top: 5px;
-      letter-spacing: 0.3px;
+    }
+
+    .live-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .live-label span {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse-red 1.5s infinite;
+    }
+
+    @keyframes pulse-red {
+      50% {
+        opacity: .35;
+      }
     }
 
     /* CHAMADA PRINCIPAL */
 
     .patient-box {
       flex: 1;
-      background: white;
-      border-radius: 25px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 30px rgba(44, 76, 80, 0.05);
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      min-height: 0;
       position: relative;
       overflow: hidden;
-      min-height: 400px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 45px;
+      box-shadow: 0 12px 35px rgba(32, 35, 40, 0.045);
     }
 
     .patient-box::before {
       content: "";
       position: absolute;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      background: rgba(129, 174, 182, 0.08);
-      top: -180px;
-      right: -150px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red), #D65B63);
     }
 
     .patient-box::after {
-      content: "";
+      content: "SANARE";
       position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: rgba(136, 209, 253, 0.08);
-      bottom: -150px;
-      left: -120px;
+      right: -15px;
+      bottom: -45px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(100px, 17vw, 230px);
+      font-weight: 800;
+      color: rgba(168, 32, 42, 0.025);
+      letter-spacing: -12px;
+      pointer-events: none;
     }
 
-    .patient-label {
-      color: var(--primary-dark);
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+    .call-symbol {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      background: var(--red-light);
+      color: var(--red);
+      border-radius: 22px;
+      font-size: 34px;
       margin-bottom: 25px;
       position: relative;
       z-index: 1;
     }
 
+    .patient-label {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
     .patient-name {
-      color: var(--dark);
-      font-size: clamp(35px, 5vw, 70px);
-      font-weight: 900;
-      line-height: 1.2;
+      font-family: "Manrope", sans-serif;
+      color: var(--graphite);
+      font-size: clamp(38px, 5.2vw, 76px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -2px;
       max-width: 100%;
       overflow-wrap: anywhere;
-      margin-bottom: 30px;
+      margin-bottom: 35px;
       position: relative;
       z-index: 1;
     }
 
-    .patient-decoration {
-      width: 100px;
-      height: 6px;
-      background: linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-      );
-      border-radius: 10px;
-      margin: 0 auto 35px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* LOCAL DA CHAMADA */
+    /* LOCAL DE ATENDIMENTO */
 
     .local-box {
+      width: min(100%, 620px);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      background: #35474A;
+      gap: 25px;
+      background: var(--graphite);
       color: white;
-      padding: 25px 40px;
+      padding: 25px 35px;
       border-radius: 18px;
-      width: 100%;
-      max-width: 650px;
       position: relative;
       z-index: 1;
-      box-shadow: 0 8px 20px rgba(53, 71, 74, 0.15);
+      box-shadow: 0 12px 25px rgba(32, 35, 40, 0.15);
     }
 
     .local-number {
-      font-size: 60px;
-      font-weight: 900;
+      font-family: "Manrope", sans-serif;
+      color: #F07880;
+      font-size: clamp(48px, 5vw, 68px);
+      font-weight: 800;
       line-height: 1;
-      color: #88D1FD;
+    }
+
+    .local-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,.2);
+    }
+
+    .local-information {
+      text-align: left;
     }
 
     .local-type {
-      font-size: 25px;
+      font-size: clamp(18px, 2vw, 25px);
       font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .local-caption {
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+      margin-top: 5px;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    .local-caption {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 13px;
-      margin-top: 6px;
-    }
-
-    /* MENSAGEM DE ESPERA */
-
     .waiting-message {
       color: var(--muted);
-      font-size: 19px;
+      font-size: 15px;
       line-height: 1.6;
-      margin-top: 30px;
+      margin-top: 28px;
       position: relative;
       z-index: 1;
     }
 
-    /* INDICADOR */
-
-    .call-indicator {
+    .bottom-note {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-size: 13px;
+      gap: 9px;
+      color: #777B82;
+      font-size: 11px;
       font-weight: 700;
-      margin-top: 30px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-top: 22px;
       position: relative;
       z-index: 1;
     }
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      background: #55B77B;
-      border-radius: 50%;
-      animation: pulse 1.8s infinite;
+    .bottom-note span {
+      color: var(--red);
+      font-size: 15px;
     }
 
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(85, 183, 123, 0.4);
-      }
+    /* PAINEL LATERAL */
 
-      70% {
-        box-shadow: 0 0 0 8px rgba(85, 183, 123, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(85, 183, 123, 0);
-      }
-    }
-
-    /* HISTÓRICO */
-
-    .history-box {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 25px;
-      box-shadow: 0 5px 20px rgba(44, 76, 80, 0.04);
-      flex: 1;
-      min-height: 0;
+    .side-panel {
+      min-width: 0;
+      height: 100vh;
+      background: var(--graphite);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 25px;
+      position: relative;
       overflow: hidden;
     }
 
-    .history-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #E8EEEE;
+    .side-panel::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 50%;
+      top: -140px;
+      right: -140px;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.018),
+                  0 0 0 70px rgba(255,255,255,.012);
+      pointer-events: none;
     }
 
-    .history-header h2 {
-      color: var(--dark);
-      font-size: 20px;
-      font-weight: 800;
+    .side-heading {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
-    .history-badge {
-      background: #EAF5F5;
-      color: #59838A;
-      padding: 7px 12px;
-      border-radius: 30px;
+    .side-heading small {
+      color: #E77A81;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
+
+    .side-heading h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      margin-top: 8px;
+      letter-spacing: -.7px;
+    }
+
+    .side-heading p {
+      color: rgba(255,255,255,.48);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .history-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.08);
+      padding: 7px 11px;
+      border-radius: 7px;
+      color: #F2B6BA;
+      font-size: 10px;
+      font-weight: 800;
+      margin-top: 17px;
+      letter-spacing: .8px;
+    }
+
+    /* LISTA DO HISTÓRICO */
 
     #history-list {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       overflow-y: auto;
-      max-height: calc(100vh - 180px);
+      flex: 1;
+      min-height: 0;
+      padding: 22px 3px 15px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    #history-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #history-list::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.2);
+      border-radius: 10px;
     }
 
     .history-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: #F8FBFB;
-      border: 1px solid #E7EEEE;
-      padding: 15px;
-      border-radius: 13px;
-      transition: all 0.2s ease;
+      gap: 13px;
+      padding: 15px 13px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      transition: .2s ease;
     }
 
     .history-item:hover {
-      border-color: #B8D3D6;
-      background: #F3FAFA;
+      background: rgba(255,255,255,.1);
+      border-color: rgba(231,122,129,.35);
     }
 
     .history-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: 12px;
-      background: #EAF5F5;
-      color: #5D9098;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
+      width: 39px;
+      height: 39px;
       flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(168,32,42,.23);
+      color: #F18A91;
+      font-size: 18px;
     }
 
     .history-info {
-      min-width: 0;
       flex: 1;
+      min-width: 0;
     }
 
     .history-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--dark);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
       overflow-wrap: anywhere;
     }
 
     .history-local {
-      font-size: 12px;
-      color: var(--muted);
+      color: rgba(255,255,255,.48);
+      font-size: 10px;
+      font-weight: 700;
       margin-top: 5px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
     }
 
     .history-empty {
       text-align: center;
-      color: var(--muted);
+      color: rgba(255,255,255,.5);
       padding: 30px 15px;
-      background: #F8FBFB;
-      border: 1px dashed #D5E3E3;
-      border-radius: 13px;
-      font-size: 14px;
+      border: 1px dashed rgba(255,255,255,.17);
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .side-footer {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 20px;
+      color: rgba(255,255,255,.4);
+      font-size: 10px;
       line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-footer strong {
+      color: rgba(255,255,255,.75);
+      display: block;
+      font-size: 11px;
+      margin-bottom: 3px;
     }
 
     /* ANIMAÇÃO DA CHAMADA */
 
     .flash {
-      animation: flashCall 0.9s ease;
+      animation: flashCall .9s ease;
     }
 
     @keyframes flashCall {
       0% {
-        background: #E0FCFB;
-        transform: scale(0.98);
+        box-shadow: inset 0 0 0 5px rgba(168,32,42,.3);
+        background: #FFF4F4;
       }
-
       50% {
-        background: #D4F2F4;
-        transform: scale(1.01);
+        box-shadow: inset 0 0 0 2px rgba(168,32,42,.12);
+        background: #FFFFFF;
       }
-
       100% {
-        background: white;
-        transform: scale(1);
+        box-shadow: inset 0 0 0 0 transparent;
+        background: #FFFFFF;
       }
     }
 
     /* RESPONSIVIDADE */
 
-    @media (max-width: 1000px) {
+    @media (max-width: 1050px) {
       .tv-container {
-        grid-template-columns: 1fr 300px;
-        padding: 20px;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr) 320px;
       }
 
-      .patient-box {
+      .main-panel {
         padding: 25px;
       }
 
-      .local-box {
-        padding: 20px;
+      .side-panel {
+        padding: 27px 20px;
       }
 
-      .local-number {
-        font-size: 48px;
-      }
-
-      .local-type {
-        font-size: 21px;
-      }
-
-      .logo-text {
-        font-size: 23px;
+      .patient-box {
+        padding: 30px 20px;
       }
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: 760px) {
       body {
         overflow: auto;
       }
 
       .tv-container {
-        grid-template-columns: 1fr;
-        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-panel {
+        min-height: 650px;
+        padding: 20px;
       }
 
       .patient-box {
-        min-height: 420px;
+        min-height: 440px;
       }
 
-      .right-panel {
-        min-height: 300px;
+      .side-panel {
+        height: auto;
+        min-height: 400px;
       }
 
       #history-list {
@@ -447,66 +592,103 @@
     }
 
     @media (max-width: 480px) {
-      .tv-container {
-        padding: 13px;
-        gap: 15px;
+      .main-panel {
+        padding: 15px;
+        gap: 20px;
+        min-height: 610px;
       }
 
-      .logo-box {
-        padding: 17px;
+      .topbar {
+        align-items: flex-start;
       }
 
-      .logo-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 24px;
+      .brand {
+        gap: 10px;
       }
 
-      .logo-text {
-        font-size: 21px;
+      .brand-symbol {
+        width: 43px;
+        height: 43px;
+        font-size: 22px;
       }
 
-      .logo-subtitle {
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .brand-subtitle {
+        font-size: 9px;
+      }
+
+      .header-status {
+        padding: 8px 10px;
+        font-size: 9px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+      }
+
+      .section-heading h2 {
+        font-size: 23px;
+      }
+
+      .section-description {
         font-size: 11px;
       }
 
+      .live-label {
+        font-size: 9px;
+      }
+
       .patient-box {
-        padding: 22px 15px;
-        min-height: 350px;
+        min-height: 410px;
+        padding: 25px 15px;
+      }
+
+      .call-symbol {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
       }
 
       .patient-label {
-        font-size: 13px;
+        font-size: 11px;
         letter-spacing: 2px;
       }
 
       .patient-name {
         font-size: 35px;
+        letter-spacing: -1px;
       }
 
       .local-box {
         gap: 15px;
-        padding: 18px 15px;
+        padding: 20px 13px;
       }
 
       .local-number {
-        font-size: 40px;
+        font-size: 43px;
+      }
+
+      .local-divider {
+        height: 38px;
       }
 
       .local-type {
-        font-size: 17px;
+        font-size: 16px;
       }
 
       .local-caption {
-        font-size: 11px;
+        font-size: 9px;
       }
 
       .waiting-message {
-        font-size: 15px;
+        font-size: 12px;
       }
 
-      .history-box {
-        padding: 18px;
+      .side-panel {
+        padding: 25px 18px;
       }
     }
   </style>
@@ -516,56 +698,58 @@
 
   <main class="tv-container">
 
-    <!-- PAINEL ESQUERDO -->
-    <section class="left-panel">
+    <section class="main-panel">
 
-      <!-- IDENTIDADE -->
-      <header class="logo-box">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-symbol">+</div>
 
-        <div class="logo-icon">
-          🏥
+          <div>
+            <h1 class="brand-name">Hospital Sanare</h1>
+            <p class="brand-subtitle">Sistema de atendimento</p>
+          </div>
         </div>
 
-        <div>
-          <h1 class="logo-text">
-            Hospital Éter
-          </h1>
+        <div class="header-status" id="connection-status">
+          <span class="status-dot"></span>
+          SISTEMA ONLINE
+        </div>
+      </header>
 
-          <p class="logo-subtitle">
-            Sistema de Atendimento Hospitalar
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Comunicação com pacientes</p>
+          <h2>Painel de chamadas</h2>
+          <p class="section-description">
+            Acompanhe as chamadas para atendimento em tempo real.
           </p>
         </div>
 
-      </header>
+        <div class="live-label">
+          <span></span>
+          AO VIVO
+        </div>
+      </div>
 
-      <!-- PACIENTE CHAMADO -->
       <section class="patient-box" id="patient-box">
 
-        <div class="patient-label">
-          Atendimento
-        </div>
+        <div class="call-symbol">♧</div>
+
+        <div class="patient-label">Paciente chamado</div>
 
         <h2 class="patient-name" id="patient-name">
           Aguardando chamada
         </h2>
 
-        <div class="patient-decoration"></div>
-
-        <!-- LOCAL -->
         <div class="local-box">
 
-          <div class="local-number" id="local-number">
-            --
-          </div>
+          <div class="local-number" id="local-number">--</div>
 
-          <div>
-            <div class="local-type" id="local-type">
-              AGUARDE
-            </div>
+          <div class="local-divider"></div>
 
-            <div class="local-caption">
-              Local de atendimento
-            </div>
+          <div class="local-information">
+            <div class="local-type" id="local-type">AGUARDE</div>
+            <div class="local-caption">Local de atendimento</div>
           </div>
 
         </div>
@@ -574,69 +758,91 @@
           Aguarde. Seu nome será chamado em breve.
         </p>
 
-        <div class="call-indicator">
-          <span class="status-dot"></span>
-          Painel de chamadas ativo
+        <div class="bottom-note">
+          <span>●</span>
+          Tenha seus documentos em mãos
         </div>
 
       </section>
 
     </section>
 
-    <!-- PAINEL DIREITO -->
-    <aside class="right-panel">
+    <aside class="side-panel">
 
-      <section class="history-box">
+      <header class="side-heading">
+        <small>Movimentação</small>
+        <h2>Últimas chamadas</h2>
+        <p>Pacientes chamados recentemente</p>
 
-        <div class="history-header">
-
-          <h2>
-            Últimas chamadas
-          </h2>
-
-          <span class="history-badge">
-            HISTÓRICO
-          </span>
-
+        <div class="history-count">
+          ● HISTÓRICO RECENTE
         </div>
+      </header>
 
-        <div id="history-list">
-          <div class="history-empty">
-            As chamadas aparecerão aqui.
-          </div>
+      <div id="history-list">
+        <div class="history-empty">
+          Nenhuma chamada registrada até o momento.
         </div>
+      </div>
 
-      </section>
+      <footer class="side-footer">
+        <strong>Hospital Sanare</strong>
+        Painel eletrônico de atendimento
+      </footer>
 
     </aside>
 
   </main>
 
   <script>
-
     let ultimaChamada = "";
 
-    // ATUALIZAR PAINEL
+    // ATUALIZA O STATUS DA CONEXÃO
+
+    function atualizarStatusConexao(online) {
+      const status = document.getElementById("connection-status");
+
+      if (online) {
+        status.innerHTML = `
+          <span class="status-dot"></span>
+          SISTEMA ONLINE
+        `;
+
+        status.style.background = "#F0F8F3";
+        status.style.color = "#287B53";
+        status.style.borderColor = "#DDEBE3";
+      } else {
+        status.innerHTML = `
+          <span class="status-dot"></span>
+          SEM CONEXÃO
+        `;
+
+        status.style.background = "#FBEDEE";
+        status.style.color = "#A8202A";
+        status.style.borderColor = "#F0D5D7";
+      }
+    }
+
+    // ATUALIZA O PAINEL
 
     function atualizarTV() {
-
       fetch("/tv/chamada")
-        .then(r => r.json())
-        .then(data => {
+        .then(r => {
+          if (!r.ok) {
+            throw new Error("Erro ao consultar chamadas");
+          }
 
+          return r.json();
+        })
+        .then(data => {
           if (!data) return;
 
-          // PACIENTE ATUAL
-          const paciente =
-            data.paciente || "";
+          atualizarStatusConexao(true);
 
-          const localNumero =
-            data.localNumero || "--";
+          const paciente = data.paciente || "";
+          const localNumero = data.localNumero || "--";
+          const localTipo = data.localTipo || "AGUARDE";
 
-          const localTipo =
-            data.localTipo || "AGUARDE";
-
-          // ATUALIZAR ELEMENTOS
           document.getElementById("patient-name").innerText =
             paciente || "Aguardando chamada";
 
@@ -648,100 +854,74 @@
 
           document.getElementById("waiting-message").innerText =
             paciente
-              ? "Dirija-se ao local indicado para o seu atendimento."
+              ? "Dirija-se ao local indicado para realizar seu atendimento."
               : "Aguarde. Seu nome será chamado em breve.";
 
-          // IDENTIFICAR NOVA CHAMADA
+          // IDENTIFICA UMA NOVA CHAMADA
+
           const identificador =
             paciente + "-" + localNumero + "-" + localTipo;
 
           if (paciente && identificador !== ultimaChamada) {
-
             ultimaChamada = identificador;
 
-            const caixa =
-              document.getElementById("patient-box");
+            const caixa = document.getElementById("patient-box");
 
             caixa.classList.remove("flash");
-
             void caixa.offsetWidth;
-
             caixa.classList.add("flash");
-
           }
 
-          // HISTÓRICO
+          // ATUALIZA O HISTÓRICO
+
           if (data.historico) {
             atualizarHistorico(data.historico);
           }
-
         })
         .catch(() => {
+          atualizarStatusConexao(false);
           console.log("Aguardando conexão com o servidor...");
         });
-
     }
 
     // HISTÓRICO DE CHAMADAS
 
     function atualizarHistorico(historico) {
-
-      const div =
-        document.getElementById("history-list");
+      const div = document.getElementById("history-list");
 
       if (!historico || historico.length === 0) {
-
         div.innerHTML = `
           <div class="history-empty">
-            Nenhuma chamada registrada.
+            Nenhuma chamada registrada até o momento.
           </div>
         `;
-
         return;
       }
 
       div.innerHTML = "";
 
       historico.slice(0, 8).forEach(item => {
+        const paciente = item.paciente || "Paciente";
+        const numero = item.localNumero || "--";
+        const tipo = item.localTipo || "GUICHÊ";
 
-        const paciente =
-          item.paciente || "Paciente";
-
-        const numero =
-          item.localNumero || "--";
-
-        const tipo =
-          item.localTipo || "GUICHÊ";
-
-        const elemento =
-          document.createElement("div");
-
+        const elemento = document.createElement("div");
         elemento.className = "history-item";
 
-        const icon =
-          document.createElement("div");
-
+        const icon = document.createElement("div");
         icon.className = "history-icon";
         icon.innerText = "👤";
 
-        const info =
-          document.createElement("div");
-
+        const info = document.createElement("div");
         info.className = "history-info";
 
-        const nome =
-          document.createElement("div");
-
+        const nome = document.createElement("div");
         nome.className = "history-name";
         nome.innerText = paciente;
 
-        const local =
-          document.createElement("div");
-
+        const local = document.createElement("div");
         local.className = "history-local";
-
-        local.innerText =
-          tipo + " " + numero;
+        local.innerText = tipo + " " + numero;
 
         info.appendChild(nome);
         info.appendChild(local);
@@ -750,17 +930,13 @@
         elemento.appendChild(info);
 
         div.appendChild(elemento);
-
       });
-
     }
 
-    // ATUALIZA AUTOMATICAMENTE A CADA 2 SEGUNDOS
+    // PRIMEIRA ATUALIZAÇÃO E ATUALIZAÇÃO AUTOMÁTICA
 
     atualizarTV();
-
     setInterval(atualizarTV, 2000);
-
   </script>
 
 </body>
