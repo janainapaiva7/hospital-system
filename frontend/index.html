@@ -1,29 +1,24 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hospital Éter | Acesso ao Sistema</title>
+    <title>Hospital Sanare | Acesso ao Sistema</title>
 
     <style>
-        /* ==========================================
-           HOSPITAL ÉTER - NOVA IDENTIDADE VISUAL
-        ========================================== */
-
         :root {
-            --primary: #81AEB6;
-            --primary-dark: #638F98;
-            --secondary: #88D1FD;
-            --danger: #BB4342;
-            --background: #F4F6F6;
+            --primary: #A8202A;
+            --primary-dark: #681923;
+            --secondary: #D9A0A3;
+            --danger: #A8202A;
+            --background: #F4F1F1;
             --surface: #FFFFFF;
-            --surface-soft: #E0FCFB;
-            --dark: #474747;
-            --text: #343B3D;
-            --muted: #899294;
-            --border: #E6EAEA;
+            --surface-soft: #F8EDEF;
+            --dark: #25252B;
+            --text: #39383D;
+            --muted: #929096;
+            --border: #E8E2E3;
         }
 
         * {
@@ -43,10 +38,6 @@
             color: var(--text);
         }
 
-        /* ==========================================
-           ESTRUTURA PRINCIPAL
-        ========================================== */
-
         .page-container {
             min-height: 100vh;
             display: grid;
@@ -55,58 +46,48 @@
             gap: 24px;
         }
 
-        /* ==========================================
-           PAINEL INSTITUCIONAL
-        ========================================== */
+        /* PAINEL INSTITUCIONAL */
 
         .institutional-panel {
             position: relative;
             min-height: calc(100vh - 48px);
             overflow: hidden;
-
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-
             padding: 55px 58px;
-
             background: var(--dark);
             border-radius: 18px;
             color: white;
         }
 
-        .institutional-panel::before {
-            content: "";
-            position: absolute;
-
-            width: 520px;
-            height: 520px;
-
-            right: -190px;
-            top: 15%;
-
-            border: 1px solid rgba(129, 174, 182, 0.25);
-            border-radius: 50%;
-        }
-
+        .institutional-panel::before,
         .institutional-panel::after {
             content: "";
             position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
 
+        .institutional-panel::before {
+            width: 520px;
+            height: 520px;
+            right: -190px;
+            top: 15%;
+            border: 1px solid rgba(168, 32, 42, 0.45);
+        }
+
+        .institutional-panel::after {
             width: 380px;
             height: 380px;
-
             right: -120px;
             top: 25%;
-
-            border: 1px solid rgba(136, 209, 253, 0.2);
-            border-radius: 50%;
+            border: 1px solid rgba(217, 160, 163, 0.25);
         }
 
         .brand {
             position: relative;
             z-index: 2;
-
             display: flex;
             align-items: center;
             gap: 14px;
@@ -115,30 +96,27 @@
         .brand-icon {
             width: 52px;
             height: 52px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             background: var(--primary);
             border-radius: 13px;
-
             color: white;
             font-size: 29px;
             font-weight: 300;
+            box-shadow: 0 5px 18px rgba(168, 32, 42, 0.25);
         }
 
         .brand-name {
             font-size: 21px;
-            font-weight: 700;
-            letter-spacing: 1px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
         }
 
         .brand-subtitle {
             display: block;
             margin-top: 4px;
-
-            color: #B8C1C2;
+            color: #C7BFC1;
             font-size: 10px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -157,9 +135,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-
             margin-bottom: 27px;
-
             color: var(--secondary);
             font-size: 11px;
             font-weight: 700;
@@ -171,12 +147,11 @@
             content: "";
             width: 25px;
             height: 2px;
-            background: var(--secondary);
+            background: var(--primary);
         }
 
         .institutional-content h1 {
             max-width: 520px;
-
             font-size: clamp(36px, 4.2vw, 59px);
             line-height: 1.13;
             font-weight: 600;
@@ -184,14 +159,13 @@
         }
 
         .institutional-content h1 span {
-            color: var(--primary);
+            color: #D65A62;
         }
 
         .institutional-content p {
             max-width: 430px;
             margin-top: 25px;
-
-            color: #C3CACA;
+            color: #C3BFC1;
             font-size: 15px;
             line-height: 1.9;
         }
@@ -201,11 +175,9 @@
         .institutional-features {
             position: relative;
             z-index: 2;
-
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
-
             max-width: 470px;
         }
 
@@ -213,9 +185,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-
             padding: 17px 15px;
-
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 10px;
@@ -224,22 +194,18 @@
         .feature-icon {
             width: 35px;
             height: 35px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
-
-            background: rgba(129, 174, 182, 0.2);
+            background: rgba(168, 32, 42, 0.25);
             border-radius: 9px;
-
-            color: var(--secondary);
+            color: #E5A1A5;
             font-size: 17px;
         }
 
         .feature span {
-            color: #E3E9E9;
+            color: #E3DEDF;
             font-size: 12px;
             font-weight: 500;
         }
@@ -249,24 +215,19 @@
         .institutional-footer {
             position: relative;
             z-index: 2;
-
             padding-top: 25px;
             border-top: 1px solid rgba(255, 255, 255, 0.12);
-
-            color: #AEB8B9;
+            color: #AFA9AB;
             font-size: 11px;
             letter-spacing: 0.4px;
         }
 
-        /* ==========================================
-           PAINEL DE LOGIN
-        ========================================== */
+        /* PAINEL DE LOGIN */
 
         .login-panel {
             display: flex;
             align-items: center;
             justify-content: center;
-
             padding: 40px;
         }
 
@@ -275,8 +236,6 @@
             max-width: 410px;
         }
 
-        /* CABEÇALHO DO LOGIN */
-
         .login-heading {
             margin-bottom: 38px;
         }
@@ -284,8 +243,7 @@
         .login-heading .section-label {
             display: block;
             margin-bottom: 15px;
-
-            color: var(--primary-dark);
+            color: var(--primary);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2px;
@@ -301,7 +259,6 @@
 
         .login-heading p {
             margin-top: 12px;
-
             color: var(--muted);
             font-size: 14px;
             line-height: 1.7;
@@ -311,15 +268,12 @@
 
         .error-msg {
             display: none;
-
             padding: 14px 16px;
             margin-bottom: 22px;
-
-            background: #FFF3F2;
-            border: 1px solid #F0D0CF;
+            background: #FFF0F1;
+            border: 1px solid #F0CED1;
             border-left: 4px solid var(--danger);
             border-radius: 8px;
-
             color: var(--danger);
             font-size: 13px;
             line-height: 1.5;
@@ -334,7 +288,6 @@
         .form-group label {
             display: block;
             margin-bottom: 10px;
-
             color: var(--dark);
             font-size: 13px;
             font-weight: 650;
@@ -348,10 +301,8 @@
             position: absolute;
             top: 50%;
             left: 16px;
-
             transform: translateY(-50%);
-
-            color: #96A4A6;
+            color: #A49A9C;
             font-size: 17px;
             pointer-events: none;
         }
@@ -359,32 +310,28 @@
         .form-group input {
             width: 100%;
             height: 55px;
-
             padding: 0 16px 0 46px;
-
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 9px;
-
             color: var(--dark);
             font-family: inherit;
             font-size: 14px;
-
             outline: none;
             transition: all 0.25s ease;
         }
 
         .form-group input::placeholder {
-            color: #B2BABC;
+            color: #B2AAAC;
         }
 
         .form-group input:hover {
-            border-color: #B7D0D3;
+            border-color: #D7A5A9;
         }
 
         .form-group input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(129, 174, 182, 0.12);
+            box-shadow: 0 0 0 4px rgba(168, 32, 42, 0.10);
         }
 
         /* BOTÃO PRINCIPAL */
@@ -392,32 +339,27 @@
         .btn-submit {
             width: 100%;
             height: 55px;
-
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-
             margin-top: 12px;
-
-            background: var(--primary-dark);
+            background: var(--primary);
             border: none;
             border-radius: 9px;
-
             color: white;
             font-family: inherit;
             font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.4px;
-
             cursor: pointer;
             transition: all 0.25s ease;
         }
 
         .btn-submit:hover {
-            background: var(--dark);
+            background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(71, 71, 71, 0.13);
+            box-shadow: 0 8px 20px rgba(104, 25, 35, 0.18);
         }
 
         .btn-submit:active {
@@ -446,84 +388,27 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-
             margin-top: 24px;
-
             color: #9AA4A5;
             font-size: 11px;
         }
 
         .security-note span {
-            color: var(--primary-dark);
+            color: var(--primary);
             font-size: 15px;
-        }
-
-        /* ACESSO ADMINISTRATIVO */
-
-        .management-access {
-            margin-top: 42px;
-            padding-top: 25px;
-
-            border-top: 1px solid var(--border);
-        }
-
-        .management-access p {
-            margin-bottom: 16px;
-
-            color: #929C9D;
-            font-size: 11px;
-            font-weight: 650;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-        }
-
-        .management-links {
-            display: flex;
-            gap: 12px;
-        }
-
-        .management-links a {
-            flex: 1;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            padding: 13px 10px;
-
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-
-            color: var(--dark);
-            font-size: 12px;
-            font-weight: 650;
-            text-decoration: none;
-
-            transition: all 0.2s ease;
-        }
-
-        .management-links a:hover {
-            background: var(--surface-soft);
-            border-color: var(--primary);
-            color: var(--primary-dark);
         }
 
         /* RODAPÉ DO LOGIN */
 
         .login-footer {
             margin-top: 50px;
-
-            color: #A8B0B1;
+            color: #A8A1A3;
             font-size: 10px;
             text-align: center;
             line-height: 1.8;
         }
 
-        /* ==========================================
-           RESPONSIVIDADE
-        ========================================== */
+        /* RESPONSIVIDADE */
 
         @media (max-width: 1000px) {
             .page-container {
@@ -604,16 +489,11 @@
                 grid-template-columns: 1fr;
             }
 
-            .management-links {
-                flex-direction: column;
-            }
-
             .login-panel {
                 padding: 35px 12px;
             }
         }
 
-        /* ACESSIBILIDADE */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -623,7 +503,6 @@
                 scroll-behavior: auto !important;
             }
         }
-
     </style>
 </head>
 
@@ -640,7 +519,7 @@
                 <div class="brand-icon">✚</div>
 
                 <div>
-                    <div class="brand-name">HOSPITAL ÉTER</div>
+                    <div class="brand-name">HOSPITAL SANARE</div>
 
                     <span class="brand-subtitle">
                         Sistema Integrado de Saúde
@@ -671,57 +550,34 @@
             <div class="institutional-features">
 
                 <div class="feature">
-
                     <div class="feature-icon">✚</div>
-
-                    <span>
-                        Gestão de saúde
-                    </span>
-
+                    <span>Gestão de saúde</span>
                 </div>
 
                 <div class="feature">
-
                     <div class="feature-icon">⌘</div>
-
-                    <span>
-                        Sistema integrado
-                    </span>
-
+                    <span>Sistema integrado</span>
                 </div>
 
                 <div class="feature">
-
                     <div class="feature-icon">◈</div>
-
-                    <span>
-                        Organização de dados
-                    </span>
-
+                    <span>Organização de dados</span>
                 </div>
 
                 <div class="feature">
-
                     <div class="feature-icon">✓</div>
-
-                    <span>
-                        Atendimento eficiente
-                    </span>
-
+                    <span>Atendimento eficiente</span>
                 </div>
 
             </div>
 
             <footer class="institutional-footer">
-
-                Hospital Éter © 2026
+                Hospital Sanare © 2026
                 <br>
                 Sistema interno de gerenciamento hospitalar.
-
             </footer>
 
         </section>
-
 
         <!-- PAINEL DE AUTENTICAÇÃO -->
 
@@ -744,11 +600,9 @@
 
                 </div>
 
-
                 <!-- MENSAGEM DE ERRO -->
 
                 <div id="msgErro" class="error-msg"></div>
-
 
                 <!-- FORMULÁRIO -->
 
@@ -777,7 +631,6 @@
 
                     </div>
 
-
                     <div class="form-group">
 
                         <label for="senha">
@@ -800,46 +653,28 @@
 
                     </div>
 
-
                     <button
                         type="submit"
                         class="btn-submit"
                         id="btnEntrar"
                     >
-
                         <span>Entrar no sistema</span>
-
                         <span class="btn-arrow">→</span>
-
                     </button>
 
                 </form>
 
-
                 <!-- SEGURANÇA -->
 
                 <div class="security-note">
-
                     <span>◈</span>
-
                     Acesso restrito a profissionais autorizados.
-
                 </div>
 
-
-                <!-- ACESSO DE GESTÃO -->
-
-
-
-
                 <footer class="login-footer">
-
-                    Hospital Éter — Plataforma de Gestão Hospitalar
-
+                    Hospital Sanare — Plataforma de Gestão Hospitalar
                     <br>
-
                     Ambiente digital de acesso interno.
-
                 </footer>
 
             </div>
@@ -848,10 +683,7 @@
 
     </main>
 
-
-    <!-- ==========================================
-         JAVASCRIPT - AUTENTICAÇÃO ORIGINAL
-    ========================================== -->
+    <!-- JAVASCRIPT - AUTENTICAÇÃO -->
 
     <script>
 
@@ -890,9 +722,7 @@
                 const data = await r.json();
 
                 if (!r.ok || data.erro) {
-
                     throw new Error(data.erro || "Credenciais inválidas");
-
                 }
 
                 return data;
@@ -923,13 +753,9 @@
                 };
 
                 if (rotas[data.tipo]) {
-
                     location.href = rotas[data.tipo];
-
                 } else {
-
                     location.href = data.tipo + ".html";
-
                 }
 
             })
@@ -956,9 +782,8 @@
 
         }
 
-
-        // Atalho secreto: Ctrl + Alt + A
-        // Redireciona para admin2.html
+        // Atalho: Ctrl + Alt + A
+        // Redireciona para admin.html
 
         window.addEventListener("keydown", function(e) {
 
@@ -980,3 +805,4 @@
 
 </body>
 </html>
+```
