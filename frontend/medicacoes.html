@@ -1,1105 +1,1394 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hospital Éter - Farmácia e Medicações</title>
-
-  <style>
-    :root {
-      --primary: #81AEB6;
-      --primary-dark: #527F88;
-      --primary-light: #E0FCFB;
-      --blue: #88D1FD;
-      --danger: #BB4342;
-      --warning: #D99B42;
-      --dark: #303A40;
-      --text: #474747;
-      --muted: #829096;
-      --border: #E2E9EA;
-      --background: #F4F7F8;
-      --white: #FFFFFF;
-      --radius: 14px;
-      --shadow: 0 3px 14px rgba(45, 70, 75, 0.07);
-      --font: "Segoe UI", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font);
-      background: var(--background);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* NAVBAR */
-
-    .navbar {
-      background: var(--white);
-      color: var(--dark);
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-decoration: none;
-      color: var(--dark);
-    }
-
-    .logo-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-    }
-
-    .nav-brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-
-    .nav-brand span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-nav {
-      background: #F4F7F8;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: .2s;
-    }
-
-    .btn-nav:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    /* CONTAINER */
-
-    .container {
-      max-width: 1450px;
-      width: 94%;
-      margin: 27px auto 40px;
-      flex: 1;
-    }
-
-    /* ESTATÍSTICAS */
-
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 17px;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 19px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-      transition: .2s;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 20px rgba(45, 70, 75, .10);
-    }
-
-    .stat-icon {
-      width: 49px;
-      height: 49px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-
-    .stat-icon.green {
-      background: var(--primary-light);
-    }
-
-    .stat-icon.orange {
-      background: #FFF5E6;
-    }
-
-    .stat-icon.red {
-      background: #FCEDEC;
-    }
-
-    .stat-icon.blue {
-      background: #EAF6FD;
-    }
-
-    .stat-value {
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--dark);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* GRID PRINCIPAL */
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 365px;
-      gap: 22px;
-      align-items: start;
-    }
-
-    /* CARDS */
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      min-width: 0;
-    }
-
-    .card-header {
-      padding: 17px 21px;
-      border-bottom: 1px solid var(--border);
-      background: #FBFCFC;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .card-header h2 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--dark);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .card-body {
-      padding: 21px;
-    }
-
-    /* PESQUISA */
-
-    .search-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 17px;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
-      background: #FBFCFC;
-      transition: .2s;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(129, 174, 182, .15);
-    }
-
-    /* BOTÕES */
-
-    .btn-sm {
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: .2s;
-      white-space: nowrap;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: #F2F6F7;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .btn-warning {
-      background: #FFF3DF;
-      color: #98631D;
-      border: 1px solid #F4DFB9;
-    }
-
-    .btn-warning:hover {
-      background: #FCE7C1;
-    }
-
-    .btn-danger {
-      background: #FCEDEC;
-      color: var(--danger);
-      border: 1px solid #F3D0CF;
-    }
-
-    .btn-danger:hover {
-      background: #F7DAD9;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    /* TABELA */
-
-    .med-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 570px;
-    }
-
-    .med-table th {
-      background: #F5F8F9;
-      padding: 13px 14px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .6px;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    .med-table td {
-      padding: 14px;
-      border-bottom: 1px solid #EDF1F2;
-      font-size: 13px;
-      vertical-align: middle;
-    }
-
-    .med-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .med-table tbody tr:hover td {
-      background: #FAFCFC;
-    }
-
-    .med-name {
-      font-weight: 650;
-      color: var(--dark);
-    }
-
-    .med-cat {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* STATUS DO ESTOQUE */
-
-    .stock-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .stock-ok {
-      background: var(--primary-light);
-      color: #477D78;
-    }
-
-    .stock-low {
-      background: #FFF5E5;
-      color: #A46D22;
-    }
-
-    .stock-critical {
-      background: #FCEDEC;
-      color: var(--danger);
-    }
-
-    .stock-empty {
-      background: #F0F2F3;
-      color: #899397;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    /* FORMULÁRIO */
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--text);
-      margin-bottom: 7px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--dark);
-      background: #FBFCFC;
-      transition: .2s;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: white;
-      box-shadow: 0 0 0 3px rgba(129, 174, 182, .15);
-    }
-
-    .form-control::placeholder {
-      color: #A7B0B3;
-    }
-
-    /* BOTÃO PRINCIPAL */
-
-    .btn-full {
-      width: 100%;
-      padding: 13px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: .2s;
-      font-family: inherit;
-    }
-
-    .btn-full.green {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 4px 12px rgba(81, 132, 140, .18);
-    }
-
-    .btn-full.green:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    /* RESUMO */
-
-    .resumo-box {
-      background: var(--primary-light);
-      border: 1px solid #C4E6E3;
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 17px;
-      display: none;
-    }
-
-    .resumo-box.show {
-      display: block;
-    }
-
-    .resumo-box h4 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
-
-    .resumo-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      padding: 4px 0;
-    }
-
-    .resumo-row .label {
-      color: #60777A;
-    }
-
-    .resumo-row .value {
-      font-weight: 650;
-      color: var(--dark);
-      text-align: right;
-    }
-
-    .resumo-total {
-      margin-top: 9px;
-      padding-top: 10px;
-      border-top: 1px solid #C4E6E3;
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    /* HISTÓRICO */
-
-    .hist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 0;
-      border-bottom: 1px solid #EDF1F2;
-    }
-
-    .hist-item:last-child {
-      border-bottom: none;
-    }
-
-    .hist-icon {
-      width: 37px;
-      height: 37px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .hist-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .hist-med {
-      font-weight: 650;
-      color: var(--dark);
-      font-size: 13px;
-    }
-
-    .hist-pac {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    .hist-qty {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      white-space: nowrap;
-    }
-
-    /* MODAL */
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(35, 49, 53, .45);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      z-index: 100;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      width: 90%;
-      max-width: 440px;
-      box-shadow: 0 15px 45px rgba(0,0,0,.16);
-      animation: slideUp .25s ease;
-    }
-
-    @keyframes slideUp {
-      from {
-        transform: translateY(25px);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-    }
-
-    /* TOAST */
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      padding: 14px 19px;
-      border-radius: 10px;
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 25px rgba(0,0,0,.15);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 200;
-      transform: translateY(120px);
-      opacity: 0;
-      transition: all .3s ease;
-      max-width: min(380px, calc(100% - 30px));
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .toast-success {
-      background: #477D78;
-    }
-
-    .toast-error {
-      background: var(--danger);
-    }
-
-    .toast-warning {
-      background: #B77A29;
-    }
-
-    /* ESTADO VAZIO */
-
-    .empty-state {
-      text-align: center;
-      padding: 38px 20px;
-      color: var(--muted);
-    }
-
-    .empty-icon {
-      font-size: 35px;
-      margin-bottom: 12px;
-    }
-
-    .empty-state p {
-      font-size: 13px;
-    }
-
-    /* ALERTA DE ESTOQUE */
-
-    .alerta-estoque {
-      background: #FFF8EB;
-      border: 1px solid #F0DDB9;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin-bottom: 18px;
-      font-size: 12px;
-      color: #946B2F;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    /* FILTROS */
-
-    .filter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-
-    .chip {
-      padding: 6px 13px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 650;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      transition: .2s;
-      background: #F4F7F8;
-      color: var(--text);
-    }
-
-    .chip:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .chip.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    /* RESPONSIVIDADE */
-
-    @media (max-width: 1100px) {
-      .main-grid {
-        grid-template-columns: minmax(0, 1fr) 330px;
-        gap: 16px;
-      }
-
-      .stats-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 850px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .navbar {
-        padding: 12px 4%;
-      }
-
-      .nav-brand h1 {
-        font-size: 15px;
-      }
-
-      .nav-brand span {
-        font-size: 10px;
-      }
-
-      .logo-icon {
-        width: 39px;
-        height: 39px;
-        font-size: 20px;
-      }
-
-      .btn-nav {
-        padding: 8px 10px;
-        font-size: 11px;
-      }
-
-      .container {
-        width: 94%;
-        margin-top: 18px;
-      }
-
-      .stats-bar {
-        gap: 10px;
-      }
-
-      .stat-card {
-        padding: 13px 10px;
-        gap: 9px;
-      }
-
-      .stat-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 19px;
-      }
-
-      .stat-value {
-        font-size: 21px;
-      }
-
-      .stat-label {
-        font-size: 10px;
-      }
-
-      .card-header {
-        padding: 14px;
-      }
-
-      .card-header h2 {
-        font-size: 13px;
-      }
-
-      .card-body {
-        padding: 15px;
-      }
-
-      .modal-box {
-        padding: 21px;
-      }
-
-      .toast {
-        right: 15px;
-        bottom: 15px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Éter — Central Farmacêutica</title>
+
+<style>
+:root {
+  --red: #A8202A;
+  --red-dark: #681923;
+  --red-soft: #F9EDEF;
+  --ink: #25252B;
+  --text: #47474D;
+  --muted: #85858D;
+  --line: #E9E7E8;
+  --surface: #FFFFFF;
+  --bg: #F5F3F3;
+  --green: #397D68;
+  --green-soft: #E8F3EE;
+  --orange: #A96F25;
+  --orange-soft: #FFF3E2;
+  --blue: #557B9A;
+  --blue-soft: #EAF1F7;
+  --shadow: 0 8px 28px rgba(42, 25, 28, .055);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ESTRUTURA GERAL */
+
+.app-layout {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 245px;
+  padding: 27px 18px;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 30px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.brand-symbol {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  box-shadow: 0 5px 15px rgba(168,32,42,.3);
+}
+
+.brand h1 {
+  font-size: 15px;
+  color: white;
+  letter-spacing: -.3px;
+}
+
+.brand p {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #B9B5B7;
+}
+
+.side-label {
+  margin: 30px 9px 12px;
+  color: #928D90;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  color: #C9C5C7;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.side-link.active {
+  color: white;
+  background: var(--red);
+  box-shadow: 0 5px 15px rgba(168,32,42,.2);
+}
+
+.side-link .side-icon {
+  width: 24px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 5px 16px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #51464A;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.sidebar-user strong {
+  display: block;
+  color: white;
+  font-size: 11px;
+}
+
+.sidebar-user small {
+  display: block;
+  color: #A9A3A5;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.logout-link {
+  display: block;
+  padding: 11px 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 9px;
+  color: #E8DCDD;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.logout-link:hover {
+  background: rgba(255,255,255,.08);
+}
+
+/* CONTEÚDO */
+
+.main-content {
+  margin-left: 245px;
+  padding: 34px 38px 50px;
+  max-width: 1800px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.breadcrumb strong {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.topline-date {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 175px;
+  padding: 29px 34px;
+  margin-bottom: 25px;
+  border-radius: 19px;
+  color: white;
+  background: linear-gradient(112deg, #681923 0%, #8D202B 58%, #A8202A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 8%;
+  top: -125px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+              0 0 0 58px rgba(255,255,255,.025);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: #F3C7CA;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero h2 {
+  color: white;
+  font-size: clamp(23px, 3vw, 31px);
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin-top: 9px;
+  color: #F0D9DB;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hero-mark {
+  position: relative;
+  z-index: 1;
+  width: 95px;
+  height: 95px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 26px;
+  background: rgba(255,255,255,.09);
+  display: grid;
+  place-items: center;
+  font-size: 43px;
+}
+
+/* INDICADORES */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+
+.section-heading h3 {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 17px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: .2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(42,25,28,.09);
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+}
+
+.stat-card:nth-child(2)::after { background: var(--blue); }
+.stat-card:nth-child(3)::after { background: var(--orange); }
+.stat-card:nth-child(4)::after { background: #77777D; }
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.stat-icon.green { background: var(--red-soft); }
+.stat-icon.blue { background: var(--blue-soft); }
+.stat-icon.orange { background: var(--orange-soft); }
+.stat-icon.red { background: #F0EEEE; }
+
+.stat-value {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.stat-label {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* ALERTA */
+
+.alerta-estoque {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 17px;
+  margin-bottom: 21px;
+  background: var(--orange-soft);
+  border: 1px solid #F0D9B6;
+  border-left: 4px solid var(--orange);
+  border-radius: 11px;
+  color: #8C622B;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* GRID */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, .85fr);
+  align-items: start;
+  gap: 21px;
+}
+
+.main-column,
+.side-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+/* PAINÉIS */
+
+.card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  min-height: 65px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+.card-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.card-body {
+  padding: 19px 20px;
+}
+
+.card-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ESTOQUE */
+
+.stock-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.search-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  color: var(--text);
+  background: #F8F7F7;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.search-input:focus,
+.form-control:focus {
+  border-color: var(--red);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(168,32,42,.09);
+}
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+}
+
+.btn-secondary {
+  background: #F4F2F2;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: #E8C9CD;
+}
+
+.btn-warning {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border-color: #F0D9B6;
+}
+
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: #EBCDD0;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* FILTROS */
+
+.filter-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #F8F7F7;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.chip:hover {
+  border-color: #D7A8AD;
+  color: var(--red);
+}
+
+.chip.active {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* TABELA */
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.med-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.med-table th {
+  padding: 12px 13px;
+  color: #89858A;
+  background: #F7F5F5;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.med-table th:first-child { border-radius: 8px 0 0 0; }
+.med-table th:last-child { border-radius: 0 8px 0 0; }
+
+.med-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #F0EEEE;
+  color: var(--text);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.med-table tbody tr:hover td {
+  background: #FCF9F9;
+}
+
+.med-table tr:last-child td {
+  border-bottom: none;
+}
+
+.med-name {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.med-cat {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.stock-ok { background: var(--green-soft); color: var(--green); }
+.stock-low { background: var(--orange-soft); color: var(--orange); }
+.stock-critical { background: var(--red-soft); color: var(--red); }
+.stock-empty { background: #EEEEEF; color: #77777D; }
+
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* DISPENSAÇÃO */
+
+.dispense-card {
+  border-top: 4px solid var(--red);
+}
+
+.dispense-card .card-header {
+  background: #FCF9F9;
+}
+
+.dispense-intro {
+  padding: 13px 14px;
+  margin-bottom: 19px;
+  background: var(--red-soft);
+  border-radius: 9px;
+  color: #84434A;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FAF9F9;
+  color: var(--text);
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.form-control::placeholder {
+  color: #AAA5A7;
+}
+
+/* RESUMO */
+
+.resumo-box {
+  display: none;
+  padding: 15px;
+  margin-bottom: 18px;
+  background: #F7F5F5;
+  border: 1px solid #E9E0E1;
+  border-radius: 11px;
+}
+
+.resumo-box.show { display: block; }
+
+.resumo-box h4 {
+  margin-bottom: 12px;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.resumo-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 10px;
+}
+
+.resumo-row .label { color: var(--muted); }
+.resumo-row .value {
+  color: var(--ink);
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 11px;
+  border-top: 1px solid #E2D8D9;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: var(--red);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(168,32,42,.16);
+  transition: .2s;
+}
+
+.btn-full:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+/* HISTÓRICO E PRESCRIÇÕES */
+
+.hist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 0;
+  border-bottom: 1px solid #F0EEEE;
+}
+
+.hist-item:first-child { padding-top: 0; }
+.hist-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.hist-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 15px;
+}
+
+.hist-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hist-med {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.hist-pac {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.hist-qty {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* LISTAS COM ALTURA CONTROLADA */
+
+#historicoDispensacoes,
+#listaPrescricoes {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+#historicoDispensacoes::-webkit-scrollbar,
+#listaPrescricoes::-webkit-scrollbar {
+  width: 5px;
+}
+
+#historicoDispensacoes::-webkit-scrollbar-thumb,
+#listaPrescricoes::-webkit-scrollbar-thumb {
+  background: #D8D2D3;
+  border-radius: 8px;
+}
+
+/* ESTADO VAZIO */
+
+.empty-state {
+  padding: 35px 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-icon {
+  margin-bottom: 11px;
+  font-size: 29px;
+  opacity: .75;
+}
+
+.empty-state p {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(25, 20, 22, .62);
+  backdrop-filter: blur(5px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 26px;
+  background: white;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 65px rgba(0,0,0,.2);
+  animation: modalIn .22s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(15px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 23px;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(380px, calc(100% - 30px));
+  padding: 14px 19px;
+  border-radius: 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 9px 28px rgba(0,0,0,.17);
+  transform: translateY(120px);
+  opacity: 0;
+  transition: .3s;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-success { background: var(--green); }
+.toast-error { background: var(--red); }
+.toast-warning { background: var(--orange); }
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1250px) {
+  .main-content { padding: 27px 24px 40px; }
+  .main-grid { grid-template-columns: minmax(0, 1.35fr) minmax(290px, .9fr); }
+  .stats-bar { gap: 10px; }
+  .stat-card { padding: 14px; }
+}
+
+@media (max-width: 1000px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .side-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .dispense-card { grid-row: span 2; }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 13px 16px;
+  }
+
+  .brand {
+    padding: 0 0 12px;
+  }
+
+  .side-label,
+  .side-link,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px 35px;
+  }
+
+  .hero {
+    min-height: 150px;
+    padding: 23px;
+  }
+
+  .hero-mark {
+    width: 68px;
+    height: 68px;
+    border-radius: 19px;
+    font-size: 31px;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .side-column {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero {
+    padding: 21px 18px;
+  }
+
+  .hero h2 { font-size: 23px; }
+  .hero p { font-size: 10px; }
+  .hero-mark { display: none; }
+
+  .stat-card {
+    min-height: 100px;
+    padding: 13px;
+  }
+
+  .stat-value { font-size: 22px; }
+  .stat-label { font-size: 9px; }
+
+  .card-header {
+    padding: 14px;
+  }
+
+  .card-header h2 { font-size: 11px; }
+  .card-body { padding: 14px; }
+
+  .stock-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-input { min-height: 42px; }
+
+  .modal-box { padding: 21px; }
+  .modal-actions { flex-direction: column; }
+
+  .toast {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<header class="navbar">
-  <a href="medicacoes.html" class="nav-brand">
-    <div class="logo-icon">💊</div>
-    <div>
-      <h1>Hospital Éter — Farmácia</h1>
-      <span>Controle de Estoque e Dispensação</span>
-    </div>
-  </a>
+<div class="app-layout">
 
-  <div class="nav-actions">
-    <a href="index.html" class="btn-nav">🚪 Sair</a>
-  </div>
-</header>
-
-<div class="container">
-
-  <div class="stats-bar" id="statsBar">
-
-    <div class="stat-card">
-      <div class="stat-icon green">💊</div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-symbol">✚</div>
       <div>
+        <h1>HOSPITAL ÉTER</h1>
+        <p>Gestão hospitalar integrada</p>
+      </div>
+    </div>
+
+    <div class="side-label">Módulo atual</div>
+
+    <a href="medicacoes.html" class="side-link active">
+      <span class="side-icon">💊</span>
+      Central farmacêutica
+    </a>
+
+    <div class="side-label">Área de trabalho</div>
+
+    <div class="side-link">
+      <span class="side-icon">📦</span>
+      Controle de estoque
+    </div>
+
+    <div class="side-link">
+      <span class="side-icon">📋</span>
+      Dispensações
+    </div>
+
+    <div class="side-link">
+      <span class="side-icon">🩺</span>
+      Prescrições
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="user-avatar">👤</div>
+        <div>
+          <strong>Setor Farmácia</strong>
+          <small>Unidade hospitalar</small>
+        </div>
+      </div>
+
+      <a href="index.html" class="logout-link">↪ &nbsp; Sair do sistema</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="topline">
+      <div class="breadcrumb">Hospital Éter / <strong>Farmácia</strong></div>
+      <div class="topline-date">Painel de controle farmacêutico</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">✦ Gestão de medicamentos</div>
+        <h2>Central Farmacêutica</h2>
+        <p>Controle de estoque, dispensação e acompanhamento de prescrições médicas.</p>
+      </div>
+      <div class="hero-mark">💊</div>
+    </section>
+
+    <div class="section-heading">
+      <h3>Visão geral do estoque</h3>
+      <span>Indicadores atualizados automaticamente</span>
+    </div>
+
+    <div class="stats-bar" id="statsBar">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon green">💊</div>
+        </div>
         <div class="stat-value" id="totalItens">—</div>
-        <div class="stat-label">Tipos de Medicamento</div>
+        <div class="stat-label">Tipos de medicamento</div>
       </div>
-    </div>
 
-    <div class="stat-card">
-      <div class="stat-icon blue">📦</div>
-      <div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon blue">📦</div>
+        </div>
         <div class="stat-value" id="totalUnidades">—</div>
-        <div class="stat-label">Total em Estoque</div>
+        <div class="stat-label">Unidades disponíveis</div>
       </div>
-    </div>
 
-    <div class="stat-card">
-      <div class="stat-icon orange">⚠️</div>
-      <div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon orange">⚠️</div>
+        </div>
         <div class="stat-value" id="totalBaixo">—</div>
-        <div class="stat-label">Estoque Baixo (≤10)</div>
+        <div class="stat-label">Estoque baixo (≤10)</div>
       </div>
-    </div>
 
-    <div class="stat-card">
-      <div class="stat-icon red">🚫</div>
-      <div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon red">🚫</div>
+        </div>
         <div class="stat-value" id="totalZerado">—</div>
-        <div class="stat-label">Zerados / Indisponíveis</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="alerta-estoque" id="alertaEstoque" style="display:none">
-    ⚠️ <strong>Atenção:</strong>
-    <span id="alertaTexto"></span>
-  </div>
-
-  <div class="main-grid">
-
-    <div>
-
-      <div class="card">
-
-        <div class="card-header">
-          <h2>📋 Estoque de Medicamentos</h2>
-          <button class="btn-sm btn-secondary" onclick="carregarEstoque()">
-            🔄 Atualizar
-          </button>
-        </div>
-
-        <div class="card-body">
-
-          <div class="search-bar">
-            <input
-              type="text"
-              class="search-input"
-              id="buscaMed"
-              placeholder="🔍 Buscar medicamento..."
-              oninput="filtrarTabela()"
-            >
-          </div>
-
-          <div class="filter-chips" id="filterChips">
-            <span class="chip active" data-cat="todos" onclick="setFiltro('todos', this)">
-              Todos
-            </span>
-          </div>
-
-          <div style="overflow-x:auto">
-            <table class="med-table">
-              <thead>
-                <tr>
-                  <th>Medicamento</th>
-                  <th>Categoria</th>
-                  <th>Disponível</th>
-                  <th>Unidade</th>
-                  <th style="text-align:right">Ações</th>
-                </tr>
-              </thead>
-
-              <tbody id="tabelaEstoque">
-                <tr>
-                  <td colspan="5">
-                    <div class="empty-state">
-                      <div class="empty-icon">⏳</div>
-                      <p>Carregando estoque...</p>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:22px">
-
-        <div class="card-header">
-          <h2>📝 Histórico de Dispensações</h2>
-          <button class="btn-sm btn-secondary" onclick="carregarHistorico()">
-            🔄 Atualizar
-          </button>
-        </div>
-
-        <div class="card-body" id="historicoDispensacoes">
-          <div class="empty-state">
-            <div class="empty-icon">📋</div>
-            <p>Nenhuma dispensação registrada.</p>
-          </div>
-        </div>
-
+        <div class="stat-label">Indisponíveis</div>
       </div>
 
     </div>
 
-    <div>
+    <div class="alerta-estoque" id="alertaEstoque" style="display:none">
+      ⚠️ <strong>Atenção:</strong>
+      <span id="alertaTexto"></span>
+    </div>
 
-      <div class="card">
+    <div class="main-grid">
 
-        <div class="card-header">
-          <h2>💉 Dispensar Medicamento</h2>
-        </div>
+      <div class="main-column">
 
-        <div class="card-body">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">Inventário</span>
+              <h2>📋 Estoque de medicamentos</h2>
+            </div>
+            <button class="btn-sm btn-secondary" onclick="carregarEstoque()">
+              ↻ Atualizar
+            </button>
+          </div>
 
-          <div class="resumo-box" id="resumoBox">
-            <h4>📌 Resumo da Dispensação</h4>
+          <div class="card-body">
 
-            <div class="resumo-row">
-              <span class="label">Medicamento:</span>
-              <span class="value" id="resumoMed">—</span>
+            <div class="stock-toolbar">
+              <div class="search-bar">
+                <input
+                  type="text"
+                  class="search-input"
+                  id="buscaMed"
+                  placeholder="⌕  Pesquisar por medicamento ou categoria..."
+                  oninput="filtrarTabela()"
+                >
+              </div>
             </div>
 
-            <div class="resumo-row">
-              <span class="label">Estoque Disponível:</span>
-              <span class="value" id="resumoEstoque">—</span>
+            <div class="filter-chips" id="filterChips">
+              <span class="chip active" data-cat="todos" onclick="setFiltro('todos', this)">
+                Todos
+              </span>
             </div>
 
-            <div class="resumo-row">
-              <span class="label">Paciente:</span>
-              <span class="value" id="resumoPaciente">—</span>
+            <div class="table-scroll">
+              <table class="med-table">
+                <thead>
+                  <tr>
+                    <th>Medicamento</th>
+                    <th>Categoria</th>
+                    <th>Disponível</th>
+                    <th>Unidade</th>
+                    <th style="text-align:right">Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabelaEstoque">
+                  <tr>
+                    <td colspan="5">
+                      <div class="empty-state">
+                        <div class="empty-icon">⏳</div>
+                        <p>Carregando estoque...</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
-            <div class="resumo-total">
-              <span>Qtd. a Dispensar:</span>
-              <span id="resumoQtd">—</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">Movimentações</span>
+              <h2>📑 Histórico de dispensações</h2>
+            </div>
+            <button class="btn-sm btn-secondary" onclick="carregarHistorico()">
+              ↻ Atualizar
+            </button>
+          </div>
+
+          <div class="card-body" id="historicoDispensacoes">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p>Nenhuma dispensação registrada.</p>
             </div>
           </div>
+        </section>
 
-          <div class="form-group">
-            <label for="selMedicamento">💊 Selecionar Medicamento</label>
-
-            <select id="selMedicamento" class="form-control" onchange="atualizarResumo()">
-              <option value="">-- Selecione o medicamento --</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="selPaciente">👤 Paciente</label>
-            <input
-              type="text"
-              id="selPaciente"
-              class="form-control"
-              placeholder="Nome do paciente"
-              oninput="atualizarResumo()"
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="selQuantidade">📦 Quantidade a Dispensar</label>
-            <input
-              type="number"
-              id="selQuantidade"
-              class="form-control"
-              value="1"
-              min="1"
-              oninput="atualizarResumo()"
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="selResponsavel">👨‍⚕️ Responsável pela Dispensação</label>
-            <input
-              type="text"
-              id="selResponsavel"
-              class="form-control"
-              placeholder="Nome do farmacêutico/responsável"
-            >
-          </div>
-
-          <button class="btn-full green" onclick="dispensar()">
-            ✅ Confirmar Dispensação
-          </button>
-
-        </div>
       </div>
 
-      <div class="card" style="margin-top:22px">
+      <div class="side-column">
 
-        <div class="card-header">
-          <h2>🩺 Prescrições Médicas</h2>
-          <button class="btn-sm btn-secondary" onclick="carregarPrescricoes()">
-            🔄 Atualizar
-          </button>
-        </div>
-
-        <div class="card-body" id="listaPrescricoes">
-          <div class="empty-state">
-            <div class="empty-icon">📄</div>
-            <p>Nenhuma prescrição encontrada.</p>
+        <section class="card dispense-card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">Nova operação</span>
+              <h2>💉 Dispensar medicamento</h2>
+            </div>
           </div>
-        </div>
+
+          <div class="card-body">
+
+            <div class="dispense-intro">
+              Preencha os dados abaixo para registrar a saída de medicamentos do estoque.
+            </div>
+
+            <div class="resumo-box" id="resumoBox">
+              <h4>📌 Resumo da dispensação</h4>
+
+              <div class="resumo-row">
+                <span class="label">Medicamento:</span>
+                <span class="value" id="resumoMed">—</span>
+              </div>
+
+              <div class="resumo-row">
+                <span class="label">Estoque disponível:</span>
+                <span class="value" id="resumoEstoque">—</span>
+              </div>
+
+              <div class="resumo-row">
+                <span class="label">Paciente:</span>
+                <span class="value" id="resumoPaciente">—</span>
+              </div>
+
+              <div class="resumo-total">
+                <span>Quantidade a dispensar:</span>
+                <span id="resumoQtd">—</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="selMedicamento">💊 Medicamento</label>
+              <select id="selMedicamento" class="form-control" onchange="atualizarResumo()">
+                <option value="">-- Selecione o medicamento --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="selPaciente">👤 Paciente</label>
+              <input
+                type="text"
+                id="selPaciente"
+                class="form-control"
+                placeholder="Nome do paciente"
+                oninput="atualizarResumo()"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="selQuantidade">📦 Quantidade</label>
+              <input
+                type="number"
+                id="selQuantidade"
+                class="form-control"
+                value="1"
+                min="1"
+                oninput="atualizarResumo()"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="selResponsavel">👨‍⚕️ Responsável</label>
+              <input
+                type="text"
+                id="selResponsavel"
+                class="form-control"
+                placeholder="Farmacêutico ou responsável"
+              >
+            </div>
+
+            <button class="btn-full" onclick="dispensar()">
+              ✓ &nbsp; Confirmar dispensação
+            </button>
+
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">Acompanhamento clínico</span>
+              <h2>🩺 Prescrições médicas</h2>
+            </div>
+            <button class="btn-sm btn-secondary" onclick="carregarPrescricoes()">
+              ↻
+            </button>
+          </div>
+
+          <div class="card-body" id="listaPrescricoes">
+            <div class="empty-state">
+              <div class="empty-icon">📄</div>
+              <p>Nenhuma prescrição encontrada.</p>
+            </div>
+          </div>
+        </section>
 
       </div>
 
     </div>
-
-  </div>
-
+  </main>
 </div>
 
 <div class="modal-overlay" id="modalConfirmar">
   <div class="modal-box">
 
-    <div class="modal-title">⚠️ Confirmar Dispensação</div>
+    <div class="modal-title">⚠️ Confirmar dispensação</div>
 
-    <p
-      id="modalTexto"
-      style="font-size:14px; color:var(--text); line-height:1.7"
-    ></p>
+    <p id="modalTexto" style="font-size:13px; color:var(--text); line-height:1.8"></p>
 
     <div class="modal-actions">
       <button class="btn-sm btn-secondary" style="padding:12px" onclick="fecharModal()">
-        ❌ Cancelar
+        ✕ Cancelar
       </button>
 
       <button class="btn-sm btn-primary" style="padding:12px; flex:2" onclick="confirmarDispensacao()">
-        ✅ Confirmar Dispensação
+        ✓ Confirmar
       </button>
     </div>
 
@@ -1472,7 +1761,7 @@ function carregarPrescricoes() {
 
       div.innerHTML = recentes.map(c => `
         <div class="hist-item">
-          <div class="hist-icon" style="background:#EAF6FD; color:#527F88">
+          <div class="hist-icon" style="background:#EAF1F7; color:#557B9A">
             🩺
           </div>
 
@@ -1505,4 +1794,3 @@ setInterval(() => {
 
 </body>
 </html>
-```
