@@ -2,806 +2,761 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hospital Sanare | Acesso ao Sistema</title>
-
-    <style>
-        :root {
-            --primary: #A8202A;
-            --primary-dark: #681923;
-            --secondary: #D9A0A3;
-            --danger: #A8202A;
-            --background: #F4F1F1;
-            --surface: #FFFFFF;
-            --surface-soft: #F8EDEF;
-            --dark: #25252B;
-            --text: #39383D;
-            --muted: #929096;
-            --border: #E8E2E3;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: var(--background);
-            color: var(--text);
-        }
-
-        .page-container {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            padding: 24px;
-            gap: 24px;
-        }
-
-        /* PAINEL INSTITUCIONAL */
-
-        .institutional-panel {
-            position: relative;
-            min-height: calc(100vh - 48px);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 55px 58px;
-            background: var(--dark);
-            border-radius: 18px;
-            color: white;
-        }
-
-        .institutional-panel::before,
-        .institutional-panel::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .institutional-panel::before {
-            width: 520px;
-            height: 520px;
-            right: -190px;
-            top: 15%;
-            border: 1px solid rgba(168, 32, 42, 0.45);
-        }
-
-        .institutional-panel::after {
-            width: 380px;
-            height: 380px;
-            right: -120px;
-            top: 25%;
-            border: 1px solid rgba(217, 160, 163, 0.25);
-        }
-
-        .brand {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-icon {
-            width: 52px;
-            height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--primary);
-            border-radius: 13px;
-            color: white;
-            font-size: 29px;
-            font-weight: 300;
-            box-shadow: 0 5px 18px rgba(168, 32, 42, 0.25);
-        }
-
-        .brand-name {
-            font-size: 21px;
-            font-weight: 750;
-            letter-spacing: 1.5px;
-        }
-
-        .brand-subtitle {
-            display: block;
-            margin-top: 4px;
-            color: #C7BFC1;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* CONTEÚDO INSTITUCIONAL */
-
-        .institutional-content {
-            position: relative;
-            z-index: 2;
-            max-width: 540px;
-            margin: 50px 0;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 27px;
-            color: var(--secondary);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 25px;
-            height: 2px;
-            background: var(--primary);
-        }
-
-        .institutional-content h1 {
-            max-width: 520px;
-            font-size: clamp(36px, 4.2vw, 59px);
-            line-height: 1.13;
-            font-weight: 600;
-            letter-spacing: -2px;
-        }
-
-        .institutional-content h1 span {
-            color: #D65A62;
-        }
-
-        .institutional-content p {
-            max-width: 430px;
-            margin-top: 25px;
-            color: #C3BFC1;
-            font-size: 15px;
-            line-height: 1.9;
-        }
-
-        /* DESTAQUES */
-
-        .institutional-features {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            max-width: 470px;
-        }
-
-        .feature {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 17px 15px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 10px;
-        }
-
-        .feature-icon {
-            width: 35px;
-            height: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            background: rgba(168, 32, 42, 0.25);
-            border-radius: 9px;
-            color: #E5A1A5;
-            font-size: 17px;
-        }
-
-        .feature span {
-            color: #E3DEDF;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        /* RODAPÉ INSTITUCIONAL */
-
-        .institutional-footer {
-            position: relative;
-            z-index: 2;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            color: #AFA9AB;
-            font-size: 11px;
-            letter-spacing: 0.4px;
-        }
-
-        /* PAINEL DE LOGIN */
-
-        .login-panel {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px;
-        }
-
-        .login-content {
-            width: 100%;
-            max-width: 410px;
-        }
-
-        .login-heading {
-            margin-bottom: 38px;
-        }
-
-        .login-heading .section-label {
-            display: block;
-            margin-bottom: 15px;
-            color: var(--primary);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .login-heading h2 {
-            color: var(--dark);
-            font-size: 34px;
-            font-weight: 650;
-            letter-spacing: -1px;
-        }
-
-        .login-heading p {
-            margin-top: 12px;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* MENSAGEM DE ERRO */
-
-        .error-msg {
-            display: none;
-            padding: 14px 16px;
-            margin-bottom: 22px;
-            background: #FFF0F1;
-            border: 1px solid #F0CED1;
-            border-left: 4px solid var(--danger);
-            border-radius: 8px;
-            color: var(--danger);
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        /* FORMULÁRIO */
-
-        .form-group {
-            margin-bottom: 23px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            color: var(--dark);
-            font-size: 13px;
-            font-weight: 650;
-        }
-
-        .input-wrapper {
-            position: relative;
-        }
-
-        .input-icon {
-            position: absolute;
-            top: 50%;
-            left: 16px;
-            transform: translateY(-50%);
-            color: #A49A9C;
-            font-size: 17px;
-            pointer-events: none;
-        }
-
-        .form-group input {
-            width: 100%;
-            height: 55px;
-            padding: 0 16px 0 46px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            color: var(--dark);
-            font-family: inherit;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.25s ease;
-        }
-
-        .form-group input::placeholder {
-            color: #B2AAAC;
-        }
-
-        .form-group input:hover {
-            border-color: #D7A5A9;
-        }
-
-        .form-group input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(168, 32, 42, 0.10);
-        }
-
-        /* BOTÃO PRINCIPAL */
-
-        .btn-submit {
-            width: 100%;
-            height: 55px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 12px;
-            background: var(--primary);
-            border: none;
-            border-radius: 9px;
-            color: white;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .btn-submit:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(104, 25, 35, 0.18);
-        }
-
-        .btn-submit:active {
-            transform: scale(0.99);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-arrow {
-            font-size: 18px;
-            transition: transform 0.2s ease;
-        }
-
-        .btn-submit:hover .btn-arrow {
-            transform: translateX(4px);
-        }
-
-        /* AVISO DE SEGURANÇA */
-
-        .security-note {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            margin-top: 24px;
-            color: #9AA4A5;
-            font-size: 11px;
-        }
-
-        .security-note span {
-            color: var(--primary);
-            font-size: 15px;
-        }
-
-        /* RODAPÉ DO LOGIN */
-
-        .login-footer {
-            margin-top: 50px;
-            color: #A8A1A3;
-            font-size: 10px;
-            text-align: center;
-            line-height: 1.8;
-        }
-
-        /* RESPONSIVIDADE */
-
-        @media (max-width: 1000px) {
-            .page-container {
-                grid-template-columns: 0.9fr 1.1fr;
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .institutional-panel {
-                padding: 40px 32px;
-            }
-
-            .login-panel {
-                padding: 25px;
-            }
-
-            .institutional-content h1 {
-                font-size: 40px;
-            }
-        }
-
-        @media (max-width: 750px) {
-            .page-container {
-                display: flex;
-                flex-direction: column;
-                padding: 12px;
-            }
-
-            .institutional-panel {
-                min-height: auto;
-                padding: 28px 25px;
-                border-radius: 14px;
-            }
-
-            .institutional-content {
-                margin: 55px 0 35px;
-            }
-
-            .institutional-content h1 {
-                font-size: 37px;
-            }
-
-            .institutional-content p {
-                font-size: 13px;
-            }
-
-            .institutional-features {
-                margin-bottom: 30px;
-            }
-
-            .institutional-footer {
-                padding-top: 18px;
-            }
-
-            .login-panel {
-                padding: 45px 20px;
-            }
-
-            .login-content {
-                max-width: 480px;
-            }
-
-            .login-heading h2 {
-                font-size: 30px;
-            }
-
-            .login-footer {
-                margin-top: 35px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .institutional-content h1 {
-                font-size: 32px;
-            }
-
-            .institutional-features {
-                grid-template-columns: 1fr;
-            }
-
-            .login-panel {
-                padding: 35px 12px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanare | Sistema Hospitalar</title>
+
+<style>
+:root {
+    --red: #A8202A;
+    --burgundy: #681923;
+    --dark: #25252B;
+    --gray: #77747A;
+    --background: #F4F1F1;
+    --white: #FFFFFF;
+    --border: #EAE5E6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--dark);
+}
+
+/* ESTRUTURA */
+
+.page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 470px;
+    padding: 22px;
+    gap: 22px;
+}
+
+/* LADO DE APRESENTAÇÃO */
+
+.welcome {
+    position: relative;
+    min-height: calc(100vh - 44px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px 6%;
+    border-radius: 22px;
+    background: linear-gradient(140deg, #681923, #8D202B 65%, #A8202A);
+    color: white;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -230px;
+    bottom: -200px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: -120px;
+    bottom: -100px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+}
+
+/* MARCA */
+
+.brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-symbol {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 15px;
+    background: rgba(255,255,255,.12);
+    font-size: 27px;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-caption {
+    margin-top: 4px;
+    display: block;
+    color: #EACBD0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+/* TEXTO PRINCIPAL */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: 50px 0;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 9px 14px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    color: #F4DADD;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 650px;
+    font-size: clamp(42px, 5.5vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    font-weight: 750;
+}
+
+.hero h1 span {
+    color: #E7A9AF;
+}
+
+.hero p {
+    max-width: 440px;
+    margin-top: 27px;
+    color: #E7D4D6;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* INDICADORES */
+
+.highlights {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.highlight {
+    padding-left: 14px;
+    border-left: 2px solid #E7A9AF;
+}
+
+.highlight strong {
+    display: block;
+    font-size: 14px;
+    letter-spacing: .3px;
+}
+
+.highlight span {
+    display: block;
+    margin-top: 5px;
+    color: #E6C8CC;
+    font-size: 11px;
+}
+
+/* RODAPÉ */
+
+.welcome-footer {
+    position: relative;
+    z-index: 2;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    color: #D6B8BC;
+    font-size: 10px;
+}
+
+/* DECORAÇÃO */
+
+.decorative-cross {
+    position: absolute;
+    z-index: 1;
+    right: 12%;
+    top: 25%;
+    color: rgba(255,255,255,.07);
+    font-size: 250px;
+    font-weight: 200;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* LADO DO LOGIN */
+
+.login-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 370px;
+}
+
+/* CABEÇALHO DO LOGIN */
+
+.login-top {
+    margin-bottom: 35px;
+}
+
+.login-tag {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.login-tag::before {
+    content: "";
+    width: 23px;
+    height: 2px;
+    background: var(--red);
+}
+
+.login-top h2 {
+    font-size: 37px;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    color: var(--dark);
+}
+
+.login-top p {
+    margin-top: 13px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ERRO */
+
+.error-msg {
+    display: none;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    border: 1px solid #F0C9CE;
+    background: #FFF0F1;
+    color: var(--red);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* CAMPOS */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #A49A9C;
+    font-size: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 54px;
+    padding: 0 15px 0 45px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.form-group input::placeholder {
+    color: #B7B1B3;
+}
+
+.form-group input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(168,32,42,.08);
+}
+
+/* BOTÃO */
+
+.btn-submit {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--red);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-submit:hover {
+    background: var(--burgundy);
+    box-shadow: 0 9px 20px rgba(104,25,35,.17);
+    transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-arrow {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,.17);
+    font-size: 18px;
+}
+
+/* AVISO */
+
+.security {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+    color: #8C8588;
+    font-size: 10px;
+}
+
+.security-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #F6E8EA;
+    color: var(--red);
+}
+
+/* RODAPÉ DO LOGIN */
+
+.login-footer {
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #A39B9E;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.login-footer strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #686166;
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1050px) {
+    .page {
+        grid-template-columns: 1fr 390px;
+    }
+
+    .welcome {
+        padding: 38px 35px;
+    }
+
+    .hero h1 {
+        font-size: 53px;
+    }
+}
+
+@media (max-width: 800px) {
+    .page {
+        display: flex;
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .welcome {
+        min-height: 550px;
+        padding: 30px 25px;
+    }
+
+    .hero {
+        margin: 65px 0 45px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .login-area {
+        padding: 45px 20px;
+    }
+
+    .login-card {
+        max-width: 460px;
+    }
+
+    .login-footer {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome {
+        min-height: 520px;
+        padding: 25px 20px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .highlights {
+        gap: 17px;
+    }
+
+    .highlight {
+        flex: 1 1 40%;
+    }
+
+    .login-area {
+        padding: 38px 12px;
+    }
+
+    .login-top h2 {
+        font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="page-container">
+<main class="page">
 
-        <!-- PAINEL INSTITUCIONAL -->
+    <!-- APRESENTAÇÃO -->
 
-        <section class="institutional-panel">
+    <section class="welcome">
 
-            <header class="brand">
+        <header class="brand">
+            <div class="brand-symbol">✚</div>
 
-                <div class="brand-icon">✚</div>
+            <div>
+                <div class="brand-name">SANARE</div>
+                <span class="brand-caption">Hospital e Gestão em Saúde</span>
+            </div>
+        </header>
 
-                <div>
-                    <div class="brand-name">HOSPITAL SANARE</div>
+        <div class="decorative-cross">✚</div>
 
-                    <span class="brand-subtitle">
-                        Sistema Integrado de Saúde
-                    </span>
+        <div class="hero">
+
+            <span class="hero-label">Sistema integrado de saúde</span>
+
+            <h1>
+                Cuidar de pessoas.
+                <span>Conectar vidas.</span>
+            </h1>
+
+            <p>
+                Uma plataforma desenvolvida para integrar setores,
+                organizar informações e tornar a gestão hospitalar
+                mais simples, segura e eficiente.
+            </p>
+
+            <div class="highlights">
+
+                <div class="highlight">
+                    <strong>Integração</strong>
+                    <span>Setores conectados</span>
                 </div>
 
-            </header>
+                <div class="highlight">
+                    <strong>Organização</strong>
+                    <span>Informações centralizadas</span>
+                </div>
 
-            <div class="institutional-content">
+                <div class="highlight">
+                    <strong>Eficiência</strong>
+                    <span>Processos simplificados</span>
+                </div>
 
-                <span class="eyebrow">
-                    Cuidado e excelência
-                </span>
+            </div>
 
-                <h1>
-                    Tecnologia a serviço da
-                    <span>vida.</span>
-                </h1>
+        </div>
+
+        <footer class="welcome-footer">
+            HOSPITAL SANARE © 2026 — SISTEMA INTERNO
+        </footer>
+
+    </section>
+
+    <!-- LOGIN -->
+
+    <section class="login-area">
+
+        <div class="login-card">
+
+            <div class="login-top">
+
+                <span class="login-tag">Acesso à plataforma</span>
+
+                <h2>Olá!<br>Que bom ter você aqui.</h2>
 
                 <p>
-                    Um ambiente integrado para facilitar processos,
-                    conectar profissionais e proporcionar uma
-                    gestão hospitalar mais eficiente e organizada.
+                    Informe seus dados de acesso para entrar
+                    no sistema hospitalar.
                 </p>
 
             </div>
 
-            <div class="institutional-features">
+            <div id="msgErro" class="error-msg"></div>
 
-                <div class="feature">
-                    <div class="feature-icon">✚</div>
-                    <span>Gestão de saúde</span>
-                </div>
+            <form onsubmit="login(event)">
 
-                <div class="feature">
-                    <div class="feature-icon">⌘</div>
-                    <span>Sistema integrado</span>
-                </div>
+                <div class="form-group">
 
-                <div class="feature">
-                    <div class="feature-icon">◈</div>
-                    <span>Organização de dados</span>
-                </div>
+                    <label for="usuario">Usuário</label>
 
-                <div class="feature">
-                    <div class="feature-icon">✓</div>
-                    <span>Atendimento eficiente</span>
-                </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon">♙</span>
 
-            </div>
-
-            <footer class="institutional-footer">
-                Hospital Sanare © 2026
-                <br>
-                Sistema interno de gerenciamento hospitalar.
-            </footer>
-
-        </section>
-
-        <!-- PAINEL DE AUTENTICAÇÃO -->
-
-        <section class="login-panel">
-
-            <div class="login-content">
-
-                <div class="login-heading">
-
-                    <span class="section-label">
-                        Área de acesso
-                    </span>
-
-                    <h2>Bem-vindo de volta.</h2>
-
-                    <p>
-                        Entre com suas credenciais para acessar
-                        a plataforma de gestão hospitalar.
-                    </p>
-
-                </div>
-
-                <!-- MENSAGEM DE ERRO -->
-
-                <div id="msgErro" class="error-msg"></div>
-
-                <!-- FORMULÁRIO -->
-
-                <form onsubmit="login(event)">
-
-                    <div class="form-group">
-
-                        <label for="usuario">
-                            Usuário / Login
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <span class="input-icon">♙</span>
-
-                            <input
-                                id="usuario"
-                                type="text"
-                                placeholder="Digite seu usuário"
-                                required
-                                autofocus
-                                autocomplete="username"
-                            >
-
-                        </div>
-
+                        <input
+                            id="usuario"
+                            type="text"
+                            placeholder="Digite seu usuário"
+                            required
+                            autofocus
+                            autocomplete="username"
+                        >
                     </div>
 
-                    <div class="form-group">
-
-                        <label for="senha">
-                            Senha de acesso
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <span class="input-icon">♧</span>
-
-                            <input
-                                id="senha"
-                                type="password"
-                                placeholder="Digite sua senha"
-                                required
-                                autocomplete="current-password"
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="btn-submit"
-                        id="btnEntrar"
-                    >
-                        <span>Entrar no sistema</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-
-                </form>
-
-                <!-- SEGURANÇA -->
-
-                <div class="security-note">
-                    <span>◈</span>
-                    Acesso restrito a profissionais autorizados.
                 </div>
 
-                <footer class="login-footer">
-                    Hospital Sanare — Plataforma de Gestão Hospitalar
-                    <br>
-                    Ambiente digital de acesso interno.
-                </footer>
+                <div class="form-group">
 
-            </div>
+                    <label for="senha">Senha</label>
 
-        </section>
+                    <div class="input-wrapper">
+                        <span class="input-icon">♧</span>
 
-    </main>
+                        <input
+                            id="senha"
+                            type="password"
+                            placeholder="Digite sua senha"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
 
-    <!-- JAVASCRIPT - AUTENTICAÇÃO -->
+                </div>
 
-    <script>
-
-        function login(e) {
-
-            if (e) e.preventDefault();
-
-            const erroDiv = document.getElementById("msgErro");
-            const btn = document.getElementById("btnEntrar");
-
-            erroDiv.style.display = "none";
-
-            btn.disabled = true;
-            btn.innerHTML = "<span>Verificando acesso...</span>";
-
-            fetch("/login", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                    usuario: document.getElementById("usuario").value.trim(),
-
-                    senha: document.getElementById("senha").value
-
-                })
-
-            })
-
-            .then(async r => {
-
-                const data = await r.json();
-
-                if (!r.ok || data.erro) {
-                    throw new Error(data.erro || "Credenciais inválidas");
-                }
-
-                return data;
-
-            })
-
-            .then(data => {
-
-                // Salva sessão local para identificação
-
-                localStorage.setItem(
-                    "hospital_user",
-                    JSON.stringify(data)
-                );
-
-                // Rotas de acesso de cada setor
-
-                const rotas = {
-
-                    admin: "admin.html",
-                    atendimento: "atendimento.html",
-                    triagem: "triagem.html",
-                    medico: "medico.html",
-                    medicacoes: "medicacoes.html",
-                    almoxarifado: "almoxarifado.html",
-                    tv: "tv.html"
-
-                };
-
-                if (rotas[data.tipo]) {
-                    location.href = rotas[data.tipo];
-                } else {
-                    location.href = data.tipo + ".html";
-                }
-
-            })
-
-            .catch(err => {
-
-                erroDiv.innerText =
-                    err.message || "Usuário ou senha inválidos!";
-
-                erroDiv.style.display = "block";
-
-            })
-
-            .finally(() => {
-
-                btn.disabled = false;
-
-                btn.innerHTML = `
+                <button
+                    type="submit"
+                    class="btn-submit"
+                    id="btnEntrar"
+                >
                     <span>Entrar no sistema</span>
                     <span class="btn-arrow">→</span>
-                `;
+                </button>
 
-            });
+            </form>
 
+            <div class="security">
+                <div class="security-icon">◈</div>
+                <span>Acesso exclusivo para profissionais autorizados.</span>
+            </div>
+
+            <footer class="login-footer">
+                <strong>Hospital Sanare</strong>
+                Plataforma de Gestão Hospitalar
+                <br>
+                Ambiente digital de acesso interno.
+            </footer>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+function login(e) {
+
+    if (e) e.preventDefault();
+
+    const erroDiv = document.getElementById("msgErro");
+    const btn = document.getElementById("btnEntrar");
+
+    erroDiv.style.display = "none";
+
+    btn.disabled = true;
+    btn.innerHTML = "<span>Verificando acesso...</span>";
+
+    fetch("/login", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            usuario: document.getElementById("usuario").value.trim(),
+            senha: document.getElementById("senha").value
+        })
+
+    })
+
+    .then(async r => {
+
+        const data = await r.json();
+
+        if (!r.ok || data.erro) {
+            throw new Error(data.erro || "Credenciais inválidas");
         }
 
-        // Atalho: Ctrl + Alt + A
-        // Redireciona para admin.html
+        return data;
 
-        window.addEventListener("keydown", function(e) {
+    })
 
-            if (
-                e.ctrlKey &&
-                e.altKey &&
-                (e.key === "a" || e.key === "A")
-            ) {
+    .then(data => {
 
-                e.preventDefault();
+        localStorage.setItem(
+            "hospital_user",
+            JSON.stringify(data)
+        );
 
-                window.location.href = "admin.html";
+        const rotas = {
+            admin: "admin.html",
+            atendimento: "atendimento.html",
+            triagem: "triagem.html",
+            medico: "medico.html",
+            medicacoes: "medicacoes.html",
+            almoxarifado: "almoxarifado.html",
+            tv: "tv.html"
+        };
 
-            }
+        if (rotas[data.tipo]) {
+            location.href = rotas[data.tipo];
+        } else {
+            location.href = data.tipo + ".html";
+        }
 
-        });
+    })
 
-    </script>
+    .catch(err => {
+
+        erroDiv.innerText =
+            err.message || "Usuário ou senha inválidos!";
+
+        erroDiv.style.display = "block";
+
+    })
+
+    .finally(() => {
+
+        btn.disabled = false;
+
+        btn.innerHTML = `
+            <span>Entrar no sistema</span>
+            <span class="btn-arrow">→</span>
+        `;
+
+    });
+
+}
+
+// Atalho administrativo: Ctrl + Alt + A
+
+window.addEventListener("keydown", function(e) {
+
+    if (
+        e.ctrlKey &&
+        e.altKey &&
+        (e.key === "a" || e.key === "A")
+    ) {
+        e.preventDefault();
+        window.location.href = "admin.html";
+    }
+
+});
+
+</script>
 
 </body>
 </html>
