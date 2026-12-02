@@ -694,6 +694,113 @@ tbody tr:last-child td {
     }
 }
 
+
+/* ACESSO RÁPIDO AOS SETORES */
+
+.sectors-section {
+    margin-bottom: 28px;
+}
+
+.sectors-header {
+    margin-bottom: 17px;
+}
+
+.sectors-header h3 {
+    font-size: 17px;
+    color: var(--graphite);
+    margin-bottom: 5px;
+}
+
+.sectors-header p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.sector-card {
+    min-height: 105px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--dark);
+    transition: .2s;
+    box-shadow: var(--shadow);
+}
+
+.sector-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(53,24,29,.10);
+}
+
+.sector-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #F5EEEE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.sector-info strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sector-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* DESTAQUE DO ALMOXARIFADO */
+
+.sector-card.almoxarifado {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(168,32,42,.20);
+}
+
+.sector-card.almoxarifado .sector-icon {
+    background: rgba(255,255,255,.17);
+}
+
+.sector-card.almoxarifado .sector-info span {
+    color: #FFE1E3;
+}
+
+.sector-card.almoxarifado:hover {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+@media(max-width:900px) {
+    .sectors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:550px) {
+    .sectors-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 </style>
 </head>
 
@@ -751,6 +858,72 @@ tbody tr:last-child td {
     </div>
 
   </div>
+
+
+<!-- ACESSO AOS SETORES -->
+
+<section class="sectors-section">
+
+    <div class="sectors-header">
+        <h3>Acesso rápido aos setores</h3>
+        <p>Selecione o setor que deseja acessar.</p>
+    </div>
+
+    <div class="sectors-grid">
+
+        <a href="atendimento.html" class="sector-card">
+            <div class="sector-icon">🛎️</div>
+            <div class="sector-info">
+                <strong>Recepção</strong>
+                <span>Atendimento e cadastro</span>
+            </div>
+        </a>
+
+        <a href="triagem.html" class="sector-card">
+            <div class="sector-icon">🩺</div>
+            <div class="sector-info">
+                <strong>Triagem</strong>
+                <span>Avaliação de pacientes</span>
+            </div>
+        </a>
+
+        <a href="medico.html" class="sector-card">
+            <div class="sector-icon">⚕️</div>
+            <div class="sector-info">
+                <strong>Consultório Médico</strong>
+                <span>Consultas e prontuários</span>
+            </div>
+        </a>
+
+        <a href="medicacoes.html" class="sector-card">
+            <div class="sector-icon">💊</div>
+            <div class="sector-info">
+                <strong>Farmácia</strong>
+                <span>Medicamentos e prescrições</span>
+            </div>
+        </a>
+
+        <a href="almoxarifado.html"
+           class="sector-card almoxarifado">
+            <div class="sector-icon">📦</div>
+            <div class="sector-info">
+                <strong>Almoxarifado</strong>
+                <span>Acessar controle de materiais →</span>
+            </div>
+        </a>
+
+        <a href="tv.html" class="sector-card">
+            <div class="sector-icon">📺</div>
+            <div class="sector-info">
+                <strong>Painel de TV</strong>
+                <span>Visualização de chamadas</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
 
   <!-- CADASTRO DE USUÁRIOS -->
 
